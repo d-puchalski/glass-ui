@@ -122,3 +122,10 @@ After editing any modular CSS file under `src/GlassUI/wwwroot/css/`:
 ```powershell
 .\scripts\build-css.ps1
 ```
+
+---
+
+## License
+
+**Commercial License — 999 CHF.**
+See [LICENSE](LICENSE) for full terms and restrictions. Use in production requires a paid license.
