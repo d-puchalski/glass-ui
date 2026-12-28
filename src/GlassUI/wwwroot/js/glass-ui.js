@@ -13,10 +13,29 @@
     if (dialog && dialog.open) dialog.close();
   }, true);
 
+  // Live readout updates for GlassColorPicker and GlassSlider
+  document.addEventListener("input", function (e) {
+    if (e.target.matches && e.target.matches("input[data-color-input]")) {
+      var wrap = e.target.closest(".glass-color-wrap");
+      var out = wrap && wrap.querySelector("[data-color-value]");
+      if (out) out.textContent = String(e.target.value || "").toUpperCase();
+    } else if (e.target.matches && e.target.matches("input[data-slider-input]")) {
+      var field = e.target.closest(".wiz-field");
+      var pill = field && field.querySelector("[data-slider-value]");
+      if (pill) pill.textContent = e.target.value + (pill.dataset.unit || "");
+    }
+  });
+
   // Close <details class="pick"> when a radio option is selected
   document.addEventListener("change", function (e) {
     var pick = e.target.closest && e.target.closest("details.pick");
     if (pick) pick.open = false;
+
+    // Auto-submit forms marked with data-autosubmit (plays nicely with Blazor data-enhance)
+    var autoForm = e.target.closest && e.target.closest("form[data-autosubmit]");
+    if (autoForm && typeof autoForm.requestSubmit === "function") {
+      autoForm.requestSubmit();
+    }
   });
 
   // Close <details class="pick"> when clicking an option or clicking outside
@@ -210,4 +229,32 @@
   window.addEventListener("resize", positionCal);
   window.addEventListener("scroll", positionCal, true);
   document.addEventListener("blazor:enhancedload", closeCal);
+
+  // --- Auto-play helper for .glass-carousel[data-autoplay="true"] ---
+  var carouselTimers = [];
+  function stopCarousels() {
+    while (carouselTimers.length) clearInterval(carouselTimers.pop());
+  }
+  function initCarousels() {
+    stopCarousels();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll('.glass-carousel[data-autoplay="true"]').forEach(function (el) {
+      if (el.children.length < 2) return;
+      var paused = false;
+      var ms = Math.max(1200, Number(el.dataset.interval) || 3500);
+      el.addEventListener("mouseenter", function () { paused = true; });
+      el.addEventListener("mouseleave", function () { paused = false; });
+      el.addEventListener("focusin", function () { paused = true; });
+      el.addEventListener("focusout", function () { paused = false; });
+      var timer = setInterval(function () {
+        if (paused || !document.body.contains(el)) return;
+        var step = el.firstElementChild.getBoundingClientRect().width + 16;
+        var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+        el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
+      }, ms);
+      carouselTimers.push(timer);
+    });
+  }
+  initCarousels();
+  document.addEventListener("blazor:enhancedload", initCarousels);
 })();

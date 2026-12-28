@@ -1,0 +1,19 @@
+<div class="@("tip-bubble sheet" + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))" style="@Style">
+    @if (!string.IsNullOrWhiteSpace(Title))
+    {
+        <strong>@Title</strong>
+    }
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <span class="d-block text-sm fg-2">@Description</span>
+    }
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,40 @@
+@typeparam TValue
+
+<div class="@("wiz-field " + Css)">
+    <label class="wiz-label" for="@FieldId">@Label@(Required ? " *" : "")</label>
+    <InputDate id="@FieldId"
+               Value="@Value"
+               ValueChanged="@ValueChanged"
+               ValueExpression="@ValueExpression"
+               min="@Min"
+               max="@Max"
+               required="@Required"
+               class="wiz-input"
+               @attributes="AdditionalAttributes" />
+    @if (ShowValidation && ValueExpression is not null)
+    {
+        <ValidationMessage For="@ValueExpression" />
+    }
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue?> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<TValue?>>? ValueExpression { get; set; }
+    [Parameter] public string? Min { get; set; }
+    [Parameter] public string? Max { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool ShowValidation { get; set; } = true;
+    [Parameter] public string Css { get; set; } = "g-col-12 sm:g-col-6 md:g-col-4";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-date-{Guid.NewGuid():N}");
+}

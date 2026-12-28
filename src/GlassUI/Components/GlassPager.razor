@@ -1,0 +1,15 @@
+<nav class="dash-pager" aria-label="@AriaLabel">
+    @for (var p = 1; p <= TotalPages; p++)
+    {
+        var href = string.Format(HrefFormat, p);
+        <a href="@href"
+           class="@("dash-page-btn text-decoration-none" + (CurrentPage == p ? " is-current" : ""))">@p</a>
+    }
+</nav>
+
+@code {
+    [Parameter] public int CurrentPage { get; set; } = 1;
+    [Parameter] public int TotalPages { get; set; } = 1;
+    [Parameter] public string HrefFormat { get; set; } = "?page={0}";
+    [Parameter] public string AriaLabel { get; set; } = "Pagination";
+}

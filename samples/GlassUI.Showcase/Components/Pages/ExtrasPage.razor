@@ -1,0 +1,185 @@
+@page "/components/extras"
+
+<PageTitle>Tabs, Drawer, Inputs & Media — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Tabs, Breadcrumb, Drawer, Tree & Inputs</h1>
+            <p class="dash-stage-desc mb-0">Lightweight zero-JS SSR controls: polished frosted pills, custom range slider, swatch color picker, animated tree, slide-over drawer, and scroll-snap carousel.</p>
+        </div>
+    </div>
+
+    <GlassCard Title="Breadcrumb & Dividers" Class="d-flex flex-column gap-4">
+        <div>
+            <GlassBreadcrumb Items="@Crumbs" />
+        </div>
+        <GlassDivider Label="Section label" />
+        <GlassDivider />
+    </GlassCard>
+
+    <GlassCard Title="Pure CSS Tabs" Class="d-flex flex-column gap-3">
+        <GlassTabs Items="@TabItems" />
+    </GlassCard>
+
+    <GlassCard Title="Specialized Inputs (Search, Autocomplete, Slider, Color)" Class="d-flex flex-column gap-4">
+        <div class="grid gap-4">
+            <GlassSearchField Name="q" Label="Search (icon + native clear)" Placeholder="Search components..." Css="g-col-12 md:g-col-6" />
+            <GlassAutocomplete Name="city" Label="Autocomplete (live datalist)" Options="@Cities" Placeholder="Start typing (e.g. Warsaw, Zürich)..." Css="g-col-12 md:g-col-6" />
+            <GlassSlider Name="radius" Label="Range slider (live value pill)" Value="45" Min="0" Max="100" Unit=" km" Hint="Drag to update the live readout pill." Css="g-col-12 md:g-col-6" />
+            <GlassColorPicker Name="brand" Label="Color picker (live hex)" Value="#6366f1" Hint="Click the color circle to pick a hex color." Css="g-col-12 md:g-col-6" />
+        </div>
+    </GlassCard>
+
+    <div class="grid gap-4">
+        <GlassCard Title="Slide-over Drawer" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <p class="text-sm fg-2 mb-0">Native <code>&lt;dialog&gt;</code> slide-over sheet with blurred backdrop and Escape / click-outside closing. Zero JS required.</p>
+            <div class="d-flex flex-wrap gap-2 mt-auto pt-2">
+                <GlassButton Command="show-modal" CommandFor="demo-drawer-right" Icon="externalLink">Open right drawer</GlassButton>
+                <GlassButton Variant="outline" Command="show-modal" CommandFor="demo-drawer-left" Icon="arrowLeft">Left drawer</GlassButton>
+            </div>
+        </GlassCard>
+
+        <GlassCard Title="Nested Tree" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassTree Nodes="@TreeNodes" />
+        </GlassCard>
+    </div>
+
+    <GlassCard Title="Carousel (CSS scroll-snap)" Class="d-flex flex-column gap-3">
+        <GlassCarousel>
+            <GlassCard Glass="true" Class="glass-slide-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="dash-kpi-icon"><GlassIcon Name="sparkles" Size="18" /></span>
+                    <GlassBadge Variant="ok">Pure CSS</GlassBadge>
+                </div>
+                <strong class="h5 fw-bold mb-0">Zero JavaScript</strong>
+                <p class="text-sm fg-2 mb-0">Smooth horizontal scrolling driven entirely by <code>scroll-snap-type</code>.</p>
+            </GlassCard>
+
+            <GlassCard Glass="true" Class="glass-slide-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="dash-kpi-icon"><GlassIcon Name="palette" Size="18" /></span>
+                    <GlassBadge Variant="pill">17 Accents</GlassBadge>
+                </div>
+                <strong class="h5 fw-bold mb-0">Light, Dim & Dark</strong>
+                <p class="text-sm fg-2 mb-0">OKLCH tokens adapt surfaces, borders, and highlights automatically.</p>
+            </GlassCard>
+
+            <GlassCard Glass="true" Class="glass-slide-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="dash-kpi-icon"><GlassIcon Name="shield" Size="18" /></span>
+                    <GlassBadge Variant="sub">SSR Ready</GlassBadge>
+                </div>
+                <strong class="h5 fw-bold mb-0">Blazor Native</strong>
+                <p class="text-sm fg-2 mb-0">Works out of the box with Static SSR and Enhanced Navigation.</p>
+            </GlassCard>
+
+            <GlassCard Glass="true" Class="glass-slide-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="dash-kpi-icon"><GlassIcon Name="mapPin" Size="18" /></span>
+                    <GlassBadge Variant="sub">OSM</GlassBadge>
+                </div>
+                <strong class="h5 fw-bold mb-0">OpenStreetMap</strong>
+                <p class="text-sm fg-2 mb-0">Embedded maps with optional click-to-load privacy gate.</p>
+            </GlassCard>
+        </GlassCarousel>
+    </GlassCard>
+
+    <GlassDrawer Id="demo-drawer-right" Title="Order Details" Side="right">
+        <ChildContent>
+            <div class="d-flex align-items-center gap-3">
+                <GlassAvatar Initials="AS" Size="56" Online="true" />
+                <div class="min-w-0">
+                    <strong class="d-block">Anna Smith</strong>
+                    <span class="text-sm fg-2">Order #GL-1042</span>
+                </div>
+                <GlassBadge Variant="status-accepted" Class="ms-auto">Accepted</GlassBadge>
+            </div>
+            <GlassDivider Label="Progress" />
+            <GlassProgress Label="Completion" Value="80" />
+            <GlassTimeline Items="@DrawerTimeline" />
+        </ChildContent>
+        <Footer>
+            <GlassButton Type="submit" Icon="check" Class="w-100">Done</GlassButton>
+        </Footer>
+    </GlassDrawer>
+
+    <GlassDrawer Id="demo-drawer-left" Title="Quick Navigation" Side="left">
+        <ChildContent>
+            <p class="text-sm fg-2 mb-0">Left-aligned slide-over panel for filters, menus, or mobile navigation.</p>
+            <GlassSearchField Name="drawer-q" Placeholder="Jump to page..." />
+            <GlassDivider />
+            <GlassButton Variant="outline" Href="/components/themes" Icon="palette">Themes & Accents</GlassButton>
+            <GlassButton Variant="outline" Href="/components/data" Icon="layers">Charts & Progress</GlassButton>
+            <GlassButton Variant="outline" Href="/components/map" Icon="mapPin">Map (OpenStreetMap)</GlassButton>
+        </ChildContent>
+        <Footer>
+            <GlassButton Type="submit" Icon="check" Class="w-100">Close</GlassButton>
+        </Footer>
+    </GlassDrawer>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private static readonly GlassBreadcrumb.Item[] Crumbs =
+    [
+        new("Home", "/"),
+        new("Components", "/components/extras"),
+        new("Extras"),
+    ];
+
+    private static readonly string[] Cities = ["Warsaw", "Kraków", "Gdańsk", "Wrocław", "Zürich", "Geneva", "Basel"];
+
+    private static readonly GlassTree.Node[] TreeNodes =
+    [
+        new("src", "layers", Open: true, Children:
+        [
+            new("GlassUI", "package", Open: true, Children:
+            [
+                new("Components", "sparkles", Open: true, Children:
+                [
+                    new("GlassChart.razor"),
+                    new("GlassTabs.razor"),
+                    new("GlassDrawer.razor"),
+                ]),
+                new("Services", "cog", Children: [new("GlassAppearance.cs")]),
+            ]),
+        ]),
+        new("README.md", "info"),
+    ];
+
+    private static readonly GlassTimeline.Item[] DrawerTimeline =
+    [
+        new("Created", "Request submitted", "09:15", "package"),
+        new("Approved", "Ready for pickup", "10:05", "checkCircle"),
+    ];
+
+    private static readonly GlassTabs.Tab[] TabItems =
+    [
+        new("Overview", @<div class="d-flex flex-column gap-2">
+            <strong class="h6 fw-bold mb-0">Zero-JS Tabs</strong>
+            <p class="text-sm fg-2 mb-0">Powered by hidden radio inputs and modern CSS <code>:has()</code> with smooth entrance animation and accent-colored active pill.</p>
+        </div>, "layers"),
+        new("Performance", @<div class="d-flex flex-column gap-3">
+            <GlassProgress Label="Bundle efficiency" Value="96" />
+            <p class="text-sm fg-2 mb-0">Works natively in Blazor Static SSR with zero SignalR roundtrips.</p>
+        </div>, "sparkles"),
+        new("Settings", @<div class="d-flex flex-column gap-3">
+            <GlassCheckbox Label="Enable compact mode" Switch="true" />
+            <GlassCheckbox Label="Show animations" Value="true" Switch="true" />
+        </div>, "cog"),
+    ];
+
+    private const string SampleCode = """
+        <GlassBreadcrumb Items="@Crumbs" />
+        <GlassTabs Items="@TabItems" />
+        <GlassSearchField Name="q" Placeholder="Search..." />
+        <GlassAutocomplete Name="city" Label="City" Options="@Cities" />
+        <GlassSlider Name="radius" Label="Radius" Value="45" Unit=" km" />
+        <GlassColorPicker Name="brand" Label="Color" Value="#6366f1" />
+        <GlassTree Nodes="@TreeNodes" />
+        <GlassDrawer Id="details" Title="Details">...</GlassDrawer>
+        """;
+}

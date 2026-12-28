@@ -1,0 +1,52 @@
+<aside class="dash-sidebar-col">
+    <nav class="dash-sidebar" aria-label="@AriaLabel">
+        @foreach (var group in Groups)
+        {
+            <div class="dash-nav-group">
+                @if (!string.IsNullOrWhiteSpace(group.Title))
+                {
+                    <div class="dash-nav-title">@group.Title</div>
+                }
+                <div class="dash-nav-list">
+                    @foreach (var item in group.Items)
+                    {
+                        var active = IsActive(item.Href);
+                        <a href="@item.Href"
+                           class="@(active ? "dash-nav-link is-current" : "dash-nav-link")"
+                           aria-current="@(active ? "page" : null)">
+                            @if (item.Icon is not null)
+                            {
+                                <span class="dash-nav-icon"><GlassIcon Name="@item.Icon" Size="17" /></span>
+                            }
+                            <span class="dash-nav-label">@item.Label</span>
+                            @if (item.Badge is not null)
+                            {
+                                <span class="@("dash-nav-badge" + (item.Badge > 0 ? " has-items" : ""))">@item.Badge</span>
+                            }
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+        @ChildContent
+    </nav>
+</aside>
+
+@code {
+    public sealed record NavItem(string Href, string Label, string? Icon = null, int? Badge = null);
+    public sealed record NavGroup(string Title, IReadOnlyList<NavItem> Items);
+
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyList<NavGroup> Groups { get; set; } = [];
+    [Parameter] public string? ActivePath { get; set; }
+    [Parameter] public string AriaLabel { get; set; } = "Sidebar navigation";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string CurrentPath => ActivePath ?? Http?.Request.Path.Value ?? "/";
+
+    private bool IsActive(string href) =>
+        href == "/"
+            ? CurrentPath == "/"
+            : CurrentPath.Equals(href, StringComparison.OrdinalIgnoreCase);
+}

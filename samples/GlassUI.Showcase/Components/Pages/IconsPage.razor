@@ -7,33 +7,37 @@
         <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
         <div>
             <h1 class="dash-stage-title mb-0">SVG Icons (<code class="showcase-code">&lt;GlassIcon /&gt;</code>)</h1>
-            <p class="dash-stage-desc mb-0">All @AllIcons.Length icons rendered directly with <code>&lt;GlassIcon /&gt;</code>. Filtering runs natively in Blazor SSR.</p>
+            <p class="dash-stage-desc mb-0">All @AllIcons.Length crisp inline SVG icons rendered directly with <code>&lt;GlassIcon /&gt;</code>. Filtering runs natively in Blazor SSR.</p>
         </div>
     </div>
 
-    <section class="pd-card d-flex flex-column gap-4">
-        <form method="get" action="/components/icons" data-enhance class="d-flex flex-wrap align-items-center gap-2">
-            <input type="search" name="q" value="@Q" class="wiz-input" style="max-width: 18rem;" placeholder="Search icon (e.g. calendar, check)..." />
-            <button type="submit" class="btn btn-solid theme-primary">
-                <GlassIcon Name="search" Size="16" />
-                <span>Search</span>
-            </button>
+    <GlassCard Class="d-flex flex-column gap-4">
+        <form method="get" action="/components/icons" data-enhance class="d-flex flex-wrap align-items-end gap-2">
+            <GlassSearchField Name="q" Value="@Q" Placeholder="Search icon (e.g. calendar, chart, lock)..." Css="flex-grow-1" />
+            <GlassButton Type="submit" Icon="search">Search</GlassButton>
             @if (!string.IsNullOrWhiteSpace(Q))
             {
-                <a href="/components/icons" class="btn btn-outline theme-primary">Clear</a>
+                <GlassButton Variant="outline" Href="/components/icons">Clear</GlassButton>
             }
         </form>
 
-        <div class="icon-grid">
-            @foreach (var name in FilteredIcons)
-            {
-                <div class="icon-tile" title="@($"<GlassIcon Name=\"{name}\" Size=\"20\" />")">
-                    <GlassIcon Name="@name" Size="24" />
-                    <span>@name</span>
-                </div>
-            }
-        </div>
-    </section>
+        @if (!FilteredIcons.Any())
+        {
+            <GlassEmptyState Icon="search" Title="No icons found" Description="@($"No icon matches \"{Q}\".")" />
+        }
+        else
+        {
+            <div class="icon-grid">
+                @foreach (var name in FilteredIcons)
+                {
+                    <div class="icon-tile" title="@($"<GlassIcon Name=\"{name}\" Size=\"20\" />")">
+                        <GlassIcon Name="@name" Size="24" />
+                        <span>@name</span>
+                    </div>
+                }
+            </div>
+        }
+    </GlassCard>
 
     <CodeSnippet Code="@SampleCode" />
 </div>
@@ -43,11 +47,30 @@
 
     private static readonly string[] AllIcons =
     [
-        "arrowRight", "arrowLeft", "check", "checkCircle", "alert", "info", "x", "cog",
-        "sun", "moon", "palette", "truck", "mapPin", "menu", "phone", "message",
-        "chevronDown", "globe", "clock", "camera", "shield", "package", "logout", "lock",
-        "send", "refresh", "externalLink", "search", "mail", "dollar", "users", "layers",
-        "calendar", "eye", "eyeOff", "upload", "sparkles",
+        // Arrows & Navigation
+        "arrowRight", "arrowLeft", "arrowUp", "arrowDown",
+        "chevronDown", "chevronUp", "chevronLeft", "chevronRight",
+        "chevronsLeft", "chevronsRight", "home", "menu",
+        "moreHorizontal", "moreVertical", "externalLink", "link",
+        // Actions
+        "check", "checkCircle", "x", "xCircle", "plus", "plusCircle", "minus",
+        "edit", "trash", "copy", "save", "download", "upload", "share",
+        "refresh", "search", "filter", "sort", "zoomIn", "zoomOut", "printer", "send",
+        // Status & Alerts
+        "alert", "warning", "info", "help", "bell", "bellOff",
+        "star", "heart", "bookmark", "flag", "sparkles", "zap", "flame",
+        // Users & Security
+        "user", "users", "userPlus", "login", "logout", "lock", "unlock", "key", "shield", "eye", "eyeOff",
+        // Communication
+        "mail", "message", "phone", "video", "mic", "globe",
+        // Files & Media
+        "file", "fileText", "folder", "image", "camera", "music", "play", "pause", "code", "terminal", "database",
+        // Commerce & Logistics
+        "dollar", "creditCard", "shoppingCart", "tag", "package", "truck", "mapPin", "map", "compass", "building",
+        // Time, Charts & Layout
+        "calendar", "clock", "barChart", "pieChart", "trendingUp", "activity", "layers", "grid", "list", "layout",
+        // Settings, Theme & Devices
+        "cog", "sliders", "sun", "moon", "palette", "monitor", "smartphone", "wifi", "cloud", "battery", "power",
     ];
 
     private IEnumerable<string> FilteredIcons =>
@@ -58,5 +81,6 @@
     private const string SampleCode = """
         <GlassIcon Name="calendar" Size="20" />
         <GlassIcon Name="checkCircle" Size="18" Class="me-1" />
+        <GlassIcon Name="barChart" Size="22" />
         """;
 }

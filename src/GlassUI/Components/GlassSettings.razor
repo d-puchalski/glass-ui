@@ -72,6 +72,7 @@
     [Parameter] public string OpenLabel { get; set; } = "Open appearance settings";
     [Parameter] public string ThemeLabel { get; set; } = "Theme";
     [Parameter] public string LightLabel { get; set; } = "Light";
+    [Parameter] public string DimLabel { get; set; } = "Dim";
     [Parameter] public string DarkLabel { get; set; } = "Dark";
     [Parameter] public string AccentLabel { get; set; } = "Accent";
     [Parameter] public string SaveLabel { get; set; } = "Save";
@@ -89,6 +90,7 @@
     private GlassPickList.Item[] ThemeItems =>
     [
         new("light", LightLabel, Icon: "sun"),
+        new("dim", DimLabel, Icon: "sparkles"),
         new("dark", DarkLabel, Icon: "moon"),
     ];
 }

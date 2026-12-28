@@ -6,48 +6,38 @@
     <div class="dash-stage-head">
         <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
         <div>
-            <h1 class="dash-stage-title mb-0">Buttons</h1>
+            <h1 class="dash-stage-title mb-0">Buttons (<code class="showcase-code">&lt;GlassButton /&gt;</code>)</h1>
             <p class="dash-stage-desc mb-0">Unified height (<code>2.5rem</code>), font weight, and border radius (<code>0.85rem</code>) matched to form controls.</p>
         </div>
     </div>
 
-    <section class="pd-card d-flex flex-column gap-4">
-        <h2 class="pd-title mb-0">Primary, Outline & Destructive Variants</h2>
+    <GlassCard Title="Primary, Outline & Destructive Variants" Class="d-flex flex-column gap-4">
         <div class="d-flex flex-wrap align-items-center gap-3">
-            <button type="button" class="btn btn-solid theme-primary">Primary button</button>
-            <button type="button" class="btn btn-outline theme-primary">Soft Surface Outline</button>
-            <button type="button" class="btn btn-sm btn-solid theme-primary">Compact primary</button>
-            <button type="button" class="btn btn-danger-line">Delete item</button>
-            <button type="button" class="btn btn-danger-solid">Delete permanently</button>
-            <button type="button" class="btn btn-solid theme-primary" disabled>Disabled</button>
+            <GlassButton>Primary button</GlassButton>
+            <GlassButton Variant="outline">Soft Surface Outline</GlassButton>
+            <GlassButton Size="sm">Compact primary</GlassButton>
+            <GlassButton Variant="danger-line">Delete item</GlassButton>
+            <GlassButton Variant="danger-solid">Delete permanently</GlassButton>
+            <GlassButton Disabled="true">Disabled</GlassButton>
         </div>
 
         <h3 class="h6 fw-bold mb-0 mt-2">Wizard Actions</h3>
         <div class="d-flex flex-wrap align-items-center gap-4">
-            <button type="button" class="wiz-send">
-                <span>Send</span>
-                <GlassIcon Name="arrowRight" Size="16" Class="ms-1" />
-            </button>
-            <a href="/components/buttons" class="wiz-skip" style="margin-top: 0;">
-                <span>Skip this step</span>
-                <GlassIcon Name="arrowRight" Size="14" />
-            </a>
-            <button type="button" class="wiz-how">
-                <span class="wiz-how-mark">?</span>
-                <span>How it works?</span>
-            </button>
+            <GlassButton Variant="wizard" TrailingIcon="arrowRight">Send</GlassButton>
+            <GlassButton Variant="skip" Href="/components/buttons" TrailingIcon="arrowRight" Style="margin-top: 0;">Skip this step</GlassButton>
+            <GlassButton Variant="how">How it works?</GlassButton>
         </div>
-    </section>
+    </GlassCard>
 
     <CodeSnippet Code="@SampleCode" />
 </div>
 
 @code {
     private const string SampleCode = """
-        <button type="submit" class="btn btn-solid theme-primary">Save changes</button>
-        <button type="button" class="btn btn-outline theme-primary">Cancel</button>
-        <button type="button" class="btn btn-danger-line">Delete</button>
-        <button type="button" class="btn btn-danger-solid">Delete permanently</button>
-        <button type="submit" class="wiz-send">Continue</button>
+        <GlassButton Type="submit">Save changes</GlassButton>
+        <GlassButton Variant="outline">Cancel</GlassButton>
+        <GlassButton Variant="danger-line">Delete</GlassButton>
+        <GlassButton Variant="danger-solid">Delete permanently</GlassButton>
+        <GlassButton Variant="wizard" TrailingIcon="arrowRight">Continue</GlassButton>
         """;
 }

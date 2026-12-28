@@ -1,0 +1,45 @@
+<div class="@Css">
+    <label class="d-inline-flex align-items-center gap-2" style="cursor: pointer;">
+        @if (ValueExpression is not null)
+        {
+            <InputCheckbox id="@Id"
+                           Value="@Value"
+                           ValueChanged="@ValueChanged"
+                           ValueExpression="@ValueExpression"
+                           class="@(Switch ? "glass-switch" : "auth-check")"
+                           @attributes="AdditionalAttributes" />
+        }
+        else
+        {
+            <input id="@Id"
+                   name="@Name"
+                   type="checkbox"
+                   checked="@Value"
+                   class="@(Switch ? "glass-switch" : "auth-check")"
+                   @attributes="AdditionalAttributes" />
+        }
+        <span class="@(Switch ? "fw-semibold" : null)">@Label</span>
+    </label>
+    @if (ShowValidation && ValueExpression is not null)
+    {
+        <ValidationMessage For="@ValueExpression" />
+    }
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public bool Value { get; set; }
+    [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<bool>>? ValueExpression { get; set; }
+    [Parameter] public bool Switch { get; set; }
+    [Parameter] public bool ShowValidation { get; set; } = true;
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string Css { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

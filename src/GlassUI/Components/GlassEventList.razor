@@ -1,0 +1,35 @@
+<div class="@("glass-agenda " + Class)">
+    @foreach (var group in Events.GroupBy(e => e.Date))
+    {
+        <div class="glass-agenda-day">
+            <div class="glass-agenda-date">@group.Key</div>
+            @foreach (var ev in group)
+            {
+                <div class="glass-agenda-item">
+                    @if (!string.IsNullOrWhiteSpace(ev.Time))
+                    {
+                        <span class="glass-agenda-time">@ev.Time</span>
+                    }
+                    <div class="min-w-0 flex-grow-1">
+                        <strong class="d-block">@ev.Title</strong>
+                        @if (!string.IsNullOrWhiteSpace(ev.Note))
+                        {
+                            <span class="text-xs fg-2">@ev.Note</span>
+                        }
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(ev.Badge))
+                    {
+                        <GlassBadge Variant="sub">@ev.Badge</GlassBadge>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    public sealed record EventItem(string Date, string Title, string? Time = null, string? Note = null, string? Badge = null);
+
+    [Parameter, EditorRequired] public IReadOnlyList<EventItem> Events { get; set; } = [];
+    [Parameter] public string? Class { get; set; }
+}

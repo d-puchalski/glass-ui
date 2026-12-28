@@ -1,0 +1,134 @@
+@page "/components/data"
+
+<PageTitle>Charts, Progress & Data — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="layers" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Charts, Progress, Table & Timeline</h1>
+            <p class="dash-stage-desc mb-0">Zero-JS SVG charts (<code>GlassChart</code>), progress bars & rings, skeletons, generic <code>GlassTable</code>, <code>GlassEmptyState</code>, <code>GlassTimeline</code>, and <code>GlassEventList</code>.</p>
+        </div>
+    </div>
+
+    <div class="grid gap-4">
+        <GlassCard Title="Bar Chart (SVG)" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassChart Type="bar" Data="@MonthlyData" Title="Monthly orders" />
+        </GlassCard>
+
+        <GlassCard Title="Line Chart (SVG)" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassChart Type="line" Data="@MonthlyData" Title="Growth trend" />
+        </GlassCard>
+
+        <GlassCard Title="Donut Chart (SVG)" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassChart Type="donut" Data="@ChannelData" Title="Traffic channels" />
+        </GlassCard>
+
+        <GlassCard Title="Progress & Rings" Class="g-col-12 md:g-col-6 d-flex flex-column gap-4">
+            <GlassProgress Label="Storage used" Value="68" />
+            <GlassProgress Label="Quarterly target" Value="92" />
+            <div class="d-flex flex-wrap gap-4">
+                <GlassProgress Variant="ring" Value="74" Size="88" />
+                <GlassProgress Variant="ring" Value="42" Size="88" />
+                <GlassProgress Variant="ring" Value="100" Size="88" />
+            </div>
+        </GlassCard>
+    </div>
+
+    <GlassCard Title="Generic GlassTable" Class="d-flex flex-column gap-3">
+        <GlassTable Items="@Orders" Glass="false">
+            <Header>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th class="text-end">Total</th>
+            </Header>
+            <RowTemplate Context="row">
+                <td class="fw-semibold">@row.Id</td>
+                <td>@row.Customer</td>
+                <td><GlassBadge Variant="@row.Badge">@row.Status</GlassBadge></td>
+                <td class="text-end fw-semibold">@row.Total</td>
+            </RowTemplate>
+        </GlassTable>
+    </GlassCard>
+
+    <div class="grid gap-4">
+        <GlassCard Title="Timeline" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassTimeline Items="@TimelineItems" />
+        </GlassCard>
+
+        <GlassCard Title="Agenda / Schedule" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <GlassEventList Events="@AgendaEvents" />
+        </GlassCard>
+    </div>
+
+    <div class="grid gap-4">
+        <GlassCard Title="Loading Skeletons" Class="g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <GlassSkeleton Variant="circle" Width="3rem" Height="3rem" />
+                <div class="flex-grow-1"><GlassSkeleton Lines="2" /></div>
+            </div>
+            <GlassSkeleton Variant="card" Height="5rem" />
+        </GlassCard>
+
+        <GlassCard Title="Empty State" Class="g-col-12 md:g-col-6">
+            <GlassEmptyState Icon="search"
+                             Title="No matching records"
+                             Description="Try adjusting your filters or create a new entry.">
+                <GlassButton Size="sm" Icon="sparkles">Create item</GlassButton>
+            </GlassEmptyState>
+        </GlassCard>
+    </div>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private sealed record OrderRow(string Id, string Customer, string Status, string Badge, string Total);
+
+    private static readonly GlassChart.Point[] MonthlyData =
+    [
+        new("Jan", 42),
+        new("Feb", 68),
+        new("Mar", 55),
+        new("Apr", 84),
+        new("May", 96),
+    ];
+
+    private static readonly GlassChart.Point[] ChannelData =
+    [
+        new("Direct", 48),
+        new("Search", 32),
+        new("Referral", 20),
+    ];
+
+    private static readonly OrderRow[] Orders =
+    [
+        new("#1042", "Anna Smith", "Accepted", "status-accepted", "$175"),
+        new("#1041", "Mark Taylor", "Quoted", "status-quoted", "$320"),
+        new("#1040", "Peter Novak", "New", "status-new", "—"),
+    ];
+
+    private static readonly GlassTimeline.Item[] TimelineItems =
+    [
+        new("Order created", "Customer submitted request #1042.", "09:15", "package"),
+        new("Quote sent", "Estimated $175 all-inclusive.", "09:42", "send"),
+        new("Confirmed", "Pickup scheduled for tomorrow.", "10:05", "checkCircle"),
+    ];
+
+    private static readonly GlassEventList.EventItem[] AgendaEvents =
+    [
+        new("Today", "Design review", "10:00", "GlassUI v1.1 tokens", "Team"),
+        new("Today", "Client call", "14:30", "Migration walkthrough", "Sales"),
+        new("Tomorrow", "Release build", "09:00", "NuGet package publish", "Ops"),
+    ];
+
+    private const string SampleCode = """
+        <GlassChart Type="bar" Data="@MonthlyData" Title="Monthly orders" />
+        <GlassChart Type="donut" Data="@ChannelData" Title="Channels" />
+        <GlassProgress Label="Storage used" Value="68" />
+        <GlassProgress Variant="ring" Value="74" />
+        <GlassTimeline Items="@TimelineItems" />
+        <GlassEventList Events="@AgendaEvents" />
+        """;
+}

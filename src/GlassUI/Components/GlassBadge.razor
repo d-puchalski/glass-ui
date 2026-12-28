@@ -1,0 +1,38 @@
+<span class="@ComputedClass">
+    @if (Icon is not null)
+    {
+        <GlassIcon Name="@Icon" Size="14" />
+        <text> </text>
+    }
+    @ChildContent
+</span>
+
+@code {
+    [Parameter] public string Variant { get; set; } = "default";
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string ComputedClass
+    {
+        get
+        {
+            var baseClass = Variant switch
+            {
+                "ok" => "pd-chip pd-chip-ok",
+                "off" => "pd-chip pd-chip-off",
+                "sub" => "pd-chip pd-chip-sub",
+                "pro" => "shop-pro",
+                "pill" => "mp-ai-pill",
+                "status-accepted" => "mp-status-pill mp-status-accepted",
+                "status-quoted" => "mp-status-pill mp-status-quoted",
+                "status-new" => "mp-status-pill mp-status-new",
+                "channel-whatsapp" => "mp-status-pill mp-channel-whatsapp",
+                "channel-sms" => "mp-status-pill mp-channel-sms",
+                "channel-email" => "mp-status-pill mp-channel-email",
+                _ => "pd-chip",
+            };
+            return string.IsNullOrWhiteSpace(Class) ? baseClass : $"{baseClass} {Class}";
+        }
+    }
+}

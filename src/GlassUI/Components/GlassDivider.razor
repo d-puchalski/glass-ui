@@ -1,0 +1,11 @@
+<div class="@("glass-divider" + (string.IsNullOrWhiteSpace(Label) ? " is-plain" : "") + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))" role="separator">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span>@Label</span>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Class { get; set; }
+}

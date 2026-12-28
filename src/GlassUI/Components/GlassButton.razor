@@ -1,0 +1,83 @@
+@if (Href is not null)
+{
+    <a href="@Href"
+       class="@ComputedClass"
+       style="@Style"
+       aria-disabled="@(Disabled ? "true" : null)"
+       @attributes="AdditionalAttributes">
+        @InnerContent
+    </a>
+}
+else
+{
+    <button type="@Type"
+            class="@ComputedClass"
+            style="@Style"
+            disabled="@Disabled"
+            command="@Command"
+            commandfor="@CommandFor"
+            popovertarget="@PopoverTarget"
+            popovertargetaction="@PopoverTargetAction"
+            @attributes="AdditionalAttributes">
+        @InnerContent
+    </button>
+}
+
+@code {
+    [Parameter] public string Variant { get; set; } = "primary";
+    [Parameter] public string? Size { get; set; }
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? TrailingIcon { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string? Command { get; set; }
+    [Parameter] public string? CommandFor { get; set; }
+    [Parameter] public string? PopoverTarget { get; set; }
+    [Parameter] public string? PopoverTargetAction { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ComputedClass
+    {
+        get
+        {
+            var baseClass = Variant switch
+            {
+                "outline" => "btn btn-outline theme-primary",
+                "danger-line" => "btn btn-danger-line",
+                "danger-solid" => "btn btn-danger-solid",
+                "text" => "btn btn-text",
+                "wizard" => "wiz-send",
+                "skip" => "wiz-skip",
+                "how" => "wiz-how",
+                "slot" => "shop-slot",
+                _ => "btn btn-solid theme-primary",
+            };
+
+            var sizeClass = Size == "sm" && baseClass.StartsWith("btn ") ? " btn-sm" : "";
+            return string.IsNullOrWhiteSpace(Class) ? baseClass + sizeClass : $"{baseClass}{sizeClass} {Class}";
+        }
+    }
+
+    private RenderFragment InnerContent => @<text>
+        @if (Variant == "how")
+        {
+            <span class="wiz-how-mark">?</span>
+        }
+        else if (Icon is not null)
+        {
+            <GlassIcon Name="@Icon" Size="@(Size == "sm" ? 14 : 16)" />
+        }
+        @if (ChildContent is not null)
+        {
+            <span>@ChildContent</span>
+        }
+        @if (TrailingIcon is not null)
+        {
+            <GlassIcon Name="@TrailingIcon" Size="@(Variant == "skip" ? 14 : 16)" Class="@(Variant == "wizard" ? "ms-1" : null)" />
+        }
+    </text>;
+}

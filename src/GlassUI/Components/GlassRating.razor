@@ -1,0 +1,33 @@
+<div class="@("wiz-field " + Css)">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="wiz-label">@Label</span>
+    }
+    <div class="rv-row">
+        <div class="rv-stars">
+            @for (var star = Max; star >= 1; star--)
+            {
+                var inputId = $"{GroupId}-{star}";
+                <input type="radio" id="@inputId" name="@Name" value="@star" class="visually-hidden" checked="@(Value == star)" />
+                <label for="@inputId">★</label>
+            }
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Hint))
+        {
+            <span class="text-sm fg-2">@Hint</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public int Value { get; set; } = 5;
+    [Parameter] public int Max { get; set; } = 5;
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string GroupId => Id ?? (_generatedId ??= $"glass-stars-{Guid.NewGuid():N}");
+}

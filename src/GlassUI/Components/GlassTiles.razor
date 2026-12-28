@@ -1,0 +1,35 @@
+<div class="@("wiz-field " + Css)">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="wiz-label">@Label</span>
+    }
+    <div class="wiz-kinds">
+        @foreach (var item in Items)
+        {
+            <label class="wiz-kind">
+                <input type="radio" name="@Name" value="@item.Value" class="visually-hidden" checked="@(Value is not null ? item.Value == Value : item.Selected)" />
+                @if (item.Icon is not null)
+                {
+                    <span class="wiz-kind-icon"><GlassIcon Name="@item.Icon" Size="20" /></span>
+                }
+                <span class="wiz-kind-text d-flex flex-column">
+                    <strong>@item.Title</strong>
+                    @if (!string.IsNullOrWhiteSpace(item.Description))
+                    {
+                        <small>@item.Description</small>
+                    }
+                </span>
+            </label>
+        }
+    </div>
+</div>
+
+@code {
+    public sealed record Item(string Value, string Title, string? Description = null, string? Icon = null, bool Selected = false);
+
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
+    [Parameter] public string Css { get; set; } = "";
+}

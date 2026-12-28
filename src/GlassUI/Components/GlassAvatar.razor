@@ -1,0 +1,14 @@
+<div class="pd-avatar" style="@($"width: {Size}px; height: {Size}px; flex: none;")">
+    <div class="pd-avatar-letter" style="@($"font-size: {Math.Round(Size * 0.36)}px;")">@Initials</div>
+    @if (Online)
+    {
+        var dotSize = Math.Max(11, (int)Math.Round(Size * 0.22));
+        <span class="pd-dot" title="Online" style="@($"width: {dotSize}px; height: {dotSize}px; right: 2px; bottom: 2px;")"></span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Initials { get; set; } = "";
+    [Parameter] public int Size { get; set; } = 84;
+    [Parameter] public bool Online { get; set; }
+}

@@ -1,0 +1,20 @@
+<div class="@("glass-empty " + Class)">
+    <span class="glass-empty-icon"><GlassIcon Name="@Icon" Size="24" /></span>
+    <strong class="h6 fw-bold mb-0">@Title</strong>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="text-sm fg-2 mb-0" style="max-width: 26rem;">@Description</p>
+    }
+    @if (ChildContent is not null)
+    {
+        <div class="pt-1">@ChildContent</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string Icon { get; set; } = "package";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

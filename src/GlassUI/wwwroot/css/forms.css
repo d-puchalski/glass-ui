@@ -452,18 +452,75 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-fg-body) 8%, transparent);
 }
 
-/* Native Blazor EditForm validation states (.invalid, .validation-message, .validation-errors) */
+/* Native Blazor EditForm validation states (.invalid, .validation-message, .glass-val-summary) */
 .wiz-input.invalid,
 .form-control.invalid,
-.form-select.invalid {
+.form-select.invalid,
+.wiz-field:has(.validation-message) .wiz-input,
+.wiz-field:has(.validation-message) .pick-summary {
   border-color: var(--bs-danger, #dc2626);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-danger, #dc2626) 16%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-danger, #dc2626) 15%, transparent);
+}
+
+.wiz-field:has(.validation-message) .wiz-label {
+  color: var(--bs-danger, #dc2626);
+}
+
+.wiz-input.modified.valid,
+.form-control.modified.valid,
+.form-select.modified.valid {
+  border-color: color-mix(in srgb, #16a34a 55%, transparent);
 }
 
 .validation-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--bs-danger, #dc2626);
+}
+
+.validation-message::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex: none;
+  background: color-mix(in srgb, var(--bs-danger, #dc2626) 15%, transparent);
+  color: var(--bs-danger, #dc2626);
+}
+
+.glass-val-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 1.1rem;
+  color: var(--bs-danger, #dc2626);
+  background: color-mix(in srgb, var(--bs-danger, #dc2626) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-danger, #dc2626) 28%, transparent);
+}
+
+.glass-val-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.glass-val-summary-list {
+  margin: 0;
+  padding-left: 1.65rem;
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .validation-errors {

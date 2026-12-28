@@ -1,0 +1,27 @@
+<div class="@("wiz-field " + Css)">
+    <div class="d-flex justify-content-between align-items-baseline gap-2">
+        <label class="wiz-label" for="@FieldId">@Label</label>
+        <span class="glass-slider-pill" data-slider-value data-unit="@Unit">@Value@Unit</span>
+    </div>
+    <input id="@FieldId" name="@Name" type="range" value="@Value" min="@Min" max="@Max" step="@Step" class="glass-slider" data-slider-input />
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string Value { get; set; } = "50";
+    [Parameter] public string Min { get; set; } = "0";
+    [Parameter] public string Max { get; set; } = "100";
+    [Parameter] public string Step { get; set; } = "1";
+    [Parameter] public string? Unit { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-slider-{Guid.NewGuid():N}");
+}

@@ -1,0 +1,23 @@
+<div class="@("mp-upload-zone" + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))">
+    <input id="@Id" name="@Name" type="file" accept="@Accept" multiple="@Multiple" class="mp-upload-input" aria-label="@(AriaLabel ?? Title)" />
+    <span class="mp-upload-icon"><GlassIcon Name="@Icon" Size="22" /></span>
+    <strong>@Title</strong>
+    @if (!string.IsNullOrWhiteSpace(Hint))
+    {
+        <span class="text-xs fg-3">@Hint</span>
+    }
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Accept { get; set; } = "image/*";
+    [Parameter] public bool Multiple { get; set; } = true;
+    [Parameter] public string Icon { get; set; } = "camera";
+    [Parameter] public string Title { get; set; } = "Drag & drop files here or click to browse";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

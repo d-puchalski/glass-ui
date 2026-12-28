@@ -1,0 +1,42 @@
+<div class="@("glass-tabs " + Class)">
+    @for (var i = 0; i < Items.Count; i++)
+    {
+        var item = Items[i];
+        var radioId = $"{GroupId}-{i}";
+        <input type="radio" id="@radioId" name="@GroupId" class="visually-hidden glass-tab-radio" checked="@(i == ActiveIndex)" />
+    }
+    <div class="glass-tabs-bar" role="tablist">
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+            var radioId = $"{GroupId}-{i}";
+            <label for="@radioId" class="glass-tab-label" role="tab">
+                @if (item.Icon is not null)
+                {
+                    <GlassIcon Name="@item.Icon" Size="14" Class="me-1" />
+                }
+                @item.Title
+            </label>
+        }
+    </div>
+    <div>
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            <div class="glass-tab-panel" role="tabpanel">
+                @Items[i].Content
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    public sealed record Tab(string Title, RenderFragment Content, string? Icon = null);
+
+    [Parameter, EditorRequired] public IReadOnlyList<Tab> Items { get; set; } = [];
+    [Parameter] public int ActiveIndex { get; set; }
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private string? _generatedId;
+    private string GroupId => Id ?? (_generatedId ??= $"glass-tabs-{Guid.NewGuid():N}");
+}

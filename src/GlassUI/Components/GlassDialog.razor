@@ -1,0 +1,30 @@
+<dialog id="@Id" closedby="any" class="@("dialog sheet" + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))" style="@ComputedStyle" aria-label="@(Title ?? AriaLabel)">
+    <form method="dialog" class="p-6 d-flex flex-column gap-4">
+        @if (!string.IsNullOrWhiteSpace(Title))
+        {
+            <h3 class="h4 fw-bold mb-0">@Title</h3>
+        }
+        @ChildContent
+        @if (ShowCloseButton)
+        {
+            <div class="d-flex justify-content-end gap-2">
+                <GlassButton Type="submit">@CloseLabel</GlassButton>
+            </div>
+        }
+    </form>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public string CloseLabel { get; set; } = "Close";
+    [Parameter] public bool ShowCloseButton { get; set; } = true;
+    [Parameter] public string? MaxWidth { get; set; } = "28rem";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string? ComputedStyle =>
+        Style ?? (MaxWidth is not null ? $"max-width: {MaxWidth}; width: 92vw;" : null);
+}

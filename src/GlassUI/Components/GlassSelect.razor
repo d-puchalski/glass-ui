@@ -1,0 +1,162 @@
+@using System.Globalization
+@using System.Text
+@typeparam TValue
+
+<div class="@("wiz-field " + Css)">
+    <span class="wiz-label">@Label@(Required ? " *" : "")</span>
+    <details class="@("pick position-relative " + ValidationCss)" id="@FieldId">
+        <summary class="form-control pick-summary d-flex align-items-center gap-2" aria-label="@Label">
+            @foreach (var item in Items)
+            {
+                <span class="pick-current align-items-center gap-2">
+                    @Visual(item)
+                    @Text(item)
+                </span>
+            }
+            <span class="ms-auto fg-3 flex-shrink-0"><GlassIcon Name="chevronDown" Size="16" /></span>
+        </summary>
+
+        <div class="menu show pick-menu mt-1 p-1 shadow-lg">
+            @for (var i = 0; i < Items.Count; i++)
+            {
+                var item = Items[i];
+                if (item.Group is not null && (i == 0 || Items[i - 1].Group != item.Group))
+                {
+                    <div class="pick-group">@item.Group</div>
+                }
+                <label class="@("menu-item pick-option gap-2 px-3 py-2" + (item.Divider ? " pick-divider" : ""))">
+                    <input type="radio"
+                           name="@InputName"
+                           value="@item.Value"
+                           class="visually-hidden"
+                           checked="@IsSelected(item.Value)"
+                           @onchange="e => OnChangedAsync(e.Value?.ToString())" />
+                    @Visual(item)
+                    @Text(item)
+                </label>
+            }
+        </div>
+
+        @if (Items.Count > 40)
+        {
+            <style>@((MarkupString)LongListStyle())</style>
+        }
+    </details>
+
+    @if (ShowValidation && ValueExpression is not null)
+    {
+        <ValidationMessage For="@ValueExpression" />
+    }
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    public sealed record Option(
+        string Value,
+        string Label,
+        string? Icon = null,
+        string? Flag = null,
+        bool Divider = false,
+        string? Note = null,
+        string? Group = null);
+
+    [CascadingParameter] private EditContext? EditContext { get; set; }
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue?> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<TValue?>>? ValueExpression { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<Option> Items { get; set; } = [];
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool ShowValidation { get; set; } = true;
+    [Parameter] public string Css { get; set; } = "g-col-12 sm:g-col-6 md:g-col-4";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string? _generatedId;
+    private string FieldId =>
+        Id
+        ?? (AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("id", out var raw) ? raw?.ToString() : null)
+        ?? (_generatedId ??= $"glass-select-{Guid.NewGuid():N}");
+
+    private string InputName
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(Name)) return Name;
+            if (ValueExpression is not null)
+            {
+                return FieldIdentifier.Create(ValueExpression).FieldName;
+            }
+            return FieldId;
+        }
+    }
+
+    private string ValidationCss =>
+        EditContext is not null && ValueExpression is not null
+            ? EditContext.FieldCssClass(FieldIdentifier.Create(ValueExpression))
+            : "";
+
+    private string? CurrentValueAsString =>
+        Value is null ? null : BindConverter.FormatValue(Value, CultureInfo.CurrentCulture)?.ToString();
+
+    private bool IsSelected(string itemValue)
+    {
+        var current = CurrentValueAsString;
+        if (current is not null)
+        {
+            return string.Equals(itemValue, current, StringComparison.Ordinal);
+        }
+        return false;
+    }
+
+    private async Task OnChangedAsync(string? rawValue)
+    {
+        if (BindConverter.TryConvertTo<TValue>(rawValue, CultureInfo.CurrentCulture, out var parsed))
+        {
+            Value = parsed;
+            if (ValueChanged.HasDelegate)
+            {
+                await ValueChanged.InvokeAsync(parsed);
+            }
+            if (EditContext is not null && ValueExpression is not null)
+            {
+                EditContext.NotifyFieldChanged(FieldIdentifier.Create(ValueExpression));
+            }
+        }
+    }
+
+    private string LongListStyle()
+    {
+        var css = new StringBuilder();
+        for (var i = 41; i <= Items.Count; i++)
+        {
+            css.Append($"#{FieldId}:has(.pick-option:nth-of-type({i}) input:checked) .pick-current:nth-child({i}){{display:flex}}");
+        }
+        return css.ToString();
+    }
+
+    private static RenderFragment Text(Option item) => @<text>
+        <span class="@(item.Note is null ? "text-truncate" : "pick-label")">@item.Label</span>
+        @if (item.Note is not null)
+        {
+            <span class="pick-note">@item.Note</span>
+        }
+    </text>;
+
+    private static RenderFragment Visual(Option item) => @<span class="pick-visual d-inline-flex align-items-center justify-content-center flex-shrink-0">
+        @if (item.Flag is not null)
+        {
+            <img src="@item.Flag" alt="" height="18" class="pick-flag" loading="lazy" />
+        }
+        else if (item.Icon is not null)
+        {
+            <GlassIcon Name="@item.Icon" Size="18" />
+        }
+    </span>;
+}

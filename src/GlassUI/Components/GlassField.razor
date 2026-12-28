@@ -1,12 +1,31 @@
-<label class="@("wiz-field " + Css)">
+<label class="@("wiz-field " + Css)" for="@(Id ?? null)">
     <span class="wiz-label">@Label@(Required ? " *" : "")</span>
     @if (Rows > 0)
     {
-        <textarea name="@Name" rows="@Rows" required="@Required" placeholder="@Placeholder" class="wiz-input">@Value</textarea>
+        <textarea id="@Id" name="@Name" rows="@Rows" required="@Required" placeholder="@Placeholder" class="wiz-input">@Value</textarea>
+    }
+    else if (Type == "password" && ShowPasswordToggle)
+    {
+        <div class="pw-field">
+            <input id="@Id" name="@Name" type="password" value="@Value" required="@Required" placeholder="@Placeholder"
+                   class="wiz-input" autocomplete="@Autocomplete" inputmode="@InputMode" />
+            <button type="button" class="pw-toggle" aria-pressed="false" aria-label="@TogglePasswordLabel">
+                <span class="pw-show"><GlassIcon Name="eye" Size="18" /></span>
+                <span class="pw-hide"><GlassIcon Name="eyeOff" Size="18" /></span>
+            </button>
+        </div>
+    }
+    else if (Addon is not null)
+    {
+        <div class="wiz-input-group">
+            <input id="@Id" name="@Name" type="@Type" value="@Value" required="@Required" placeholder="@Placeholder" class="wiz-input"
+                   min="@Min" max="@Max" autocomplete="@Autocomplete" inputmode="@InputMode" />
+            <span class="wiz-addon">@Addon</span>
+        </div>
     }
     else
     {
-        <input name="@Name" type="@Type" value="@Value" required="@Required" placeholder="@Placeholder" class="wiz-input"
+        <input id="@Id" name="@Name" type="@Type" value="@Value" required="@Required" placeholder="@Placeholder" class="wiz-input"
                min="@Min" max="@Max" autocomplete="@Autocomplete" inputmode="@InputMode" />
     }
     @if (Hint is not null) { <span class="wiz-hint">@Hint</span> }
@@ -15,15 +34,19 @@
 @code {
     [Parameter, EditorRequired] public string Name { get; set; } = "";
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
     [Parameter] public string Type { get; set; } = "text";
     [Parameter] public string? Value { get; set; }
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Addon { get; set; }
     [Parameter] public string? Min { get; set; }
     [Parameter] public string? Max { get; set; }
     [Parameter] public string? Autocomplete { get; set; }
     [Parameter] public string? InputMode { get; set; }
     [Parameter] public int Rows { get; set; }
     [Parameter] public bool Required { get; set; }
+    [Parameter] public bool ShowPasswordToggle { get; set; }
+    [Parameter] public string TogglePasswordLabel { get; set; } = "Toggle password visibility";
     [Parameter] public string Css { get; set; } = "g-col-12 sm:g-col-6 md:g-col-4";
 }

@@ -1,0 +1,26 @@
+@if (EditContext is not null && Errors.Count > 0)
+{
+    <div class="@("glass-val-summary " + Class)" role="alert" aria-live="assertive">
+        <div class="glass-val-summary-head">
+            <span class="notice-icon" aria-hidden="true"><GlassIcon Name="alert" Size="18" /></span>
+            <strong>@Title (@Errors.Count)</strong>
+        </div>
+        <ul class="glass-val-summary-list mb-0">
+            @foreach (var message in Errors)
+            {
+                <li>@message</li>
+            }
+        </ul>
+    </div>
+}
+
+@code {
+    [CascadingParameter] private EditContext? EditContext { get; set; }
+    [Parameter] public string Title { get; set; } = "Please fix the following errors";
+    [Parameter] public string? Class { get; set; }
+
+    private List<string> Errors =>
+        EditContext is null
+            ? []
+            : [.. EditContext.GetValidationMessages().Distinct()];
+}

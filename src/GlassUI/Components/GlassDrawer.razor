@@ -1,0 +1,29 @@
+<dialog id="@Id" closedby="any" class="@("glass-drawer sheet " + (Side == "left" ? "is-left" : "is-right") + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))" aria-label="@Title">
+    <form method="dialog" class="glass-drawer-form">
+        <div class="glass-drawer-head">
+            <h3 class="h5 fw-bold mb-0">@Title</h3>
+            <button type="submit" class="glass-drawer-close" aria-label="@CloseLabel" title="@CloseLabel">
+                <GlassIcon Name="x" Size="18" />
+            </button>
+        </div>
+        <div class="glass-drawer-body">
+            @ChildContent
+        </div>
+        @if (Footer is not null)
+        {
+            <div class="glass-drawer-foot">
+                @Footer
+            </div>
+        }
+    </form>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string Side { get; set; } = "right";
+    [Parameter] public string CloseLabel { get; set; } = "Close";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+}

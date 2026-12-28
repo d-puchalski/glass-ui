@@ -1,0 +1,124 @@
+@using System.Globalization
+
+<div class="@("glass-map " + Class)">
+    <div class="glass-map-frame" style="@($"height: {Height};")">
+        @if (IsVisible)
+        {
+            <iframe src="@EmbedUrl"
+                    title="@(Title ?? Address ?? "Map")"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+        }
+        else
+        {
+            <form method="get" action="@CurrentPath" data-enhance class="glass-map-ask">
+                <input type="hidden" name="@QueryParam" value="1" />
+                <span class="glass-map-pin"><GlassIcon Name="mapPin" Size="26" /></span>
+                @if (!string.IsNullOrWhiteSpace(Address))
+                {
+                    <strong class="glass-map-address">@Address</strong>
+                }
+                <GlassButton Type="submit" Icon="mapPin">@LoadLabel</GlassButton>
+                @if (!string.IsNullOrWhiteSpace(LoadHint))
+                {
+                    <small class="fg-3">@LoadHint</small>
+                }
+            </form>
+        }
+    </div>
+
+    @if (ShowDirections || !string.IsNullOrWhiteSpace(Caption))
+    {
+        <div class="glass-map-foot">
+            @if (!string.IsNullOrWhiteSpace(Caption))
+            {
+                <span class="text-sm fg-2 d-inline-flex align-items-center gap-2">
+                    <GlassIcon Name="mapPin" Size="15" />
+                    <span>@Caption</span>
+                </span>
+            }
+            @if (ShowDirections)
+            {
+                <GlassButton Variant="outline" Size="sm" Href="@DirectionsUrl" Icon="externalLink" Class="ms-auto"
+                             target="_blank" rel="noopener noreferrer">
+                    @DirectionsLabel
+                </GlassButton>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    [Parameter] public string? Address { get; set; }
+    [Parameter] public double? Latitude { get; set; }
+    [Parameter] public double? Longitude { get; set; }
+    [Parameter] public int Zoom { get; set; } = 15;
+    [Parameter] public string Provider { get; set; } = "osm";
+    [Parameter] public string Height { get; set; } = "22rem";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Caption { get; set; }
+    [Parameter] public bool RequireConsent { get; set; }
+    [Parameter] public string QueryParam { get; set; } = "map";
+    [Parameter] public string LoadLabel { get; set; } = "Show map";
+    [Parameter] public string? LoadHint { get; set; } = "External map loads only after clicking.";
+    [Parameter] public bool ShowDirections { get; set; } = true;
+    [Parameter] public string DirectionsLabel { get; set; } = "Directions";
+    [Parameter] public string? Class { get; set; }
+
+    private string CurrentPath => Http?.Request.Path.Value ?? "/";
+
+    private bool IsVisible =>
+        !RequireConsent || string.Equals(Http?.Request.Query[QueryParam].ToString(), "1", StringComparison.Ordinal);
+
+    private string QueryTarget
+    {
+        get
+        {
+            if (Latitude is double lat && Longitude is double lon)
+            {
+                return $"{lat.ToString(CultureInfo.InvariantCulture)},{lon.ToString(CultureInfo.InvariantCulture)}";
+            }
+            return Address ?? "";
+        }
+    }
+
+    private string EmbedUrl
+    {
+        get
+        {
+            if (string.Equals(Provider, "osm", StringComparison.OrdinalIgnoreCase)
+                && Latitude is double lat && Longitude is double lon)
+            {
+                var delta = Math.Clamp(0.35 / Math.Pow(2, Math.Max(0, Zoom - 10)), 0.002, 0.2);
+                var minLon = (lon - delta).ToString(CultureInfo.InvariantCulture);
+                var minLat = (lat - delta).ToString(CultureInfo.InvariantCulture);
+                var maxLon = (lon + delta).ToString(CultureInfo.InvariantCulture);
+                var maxLat = (lat + delta).ToString(CultureInfo.InvariantCulture);
+                var marker = $"{lat.ToString(CultureInfo.InvariantCulture)}%2C{lon.ToString(CultureInfo.InvariantCulture)}";
+                return $"https://www.openstreetmap.org/export/embed.html?bbox={minLon}%2C{minLat}%2C{maxLon}%2C{maxLat}&layer=mapnik&marker={marker}";
+            }
+
+            var q = Uri.EscapeDataString(QueryTarget);
+            return $"https://www.google.com/maps?q={q}&z={Zoom}&output=embed";
+        }
+    }
+
+    private string DirectionsUrl
+    {
+        get
+        {
+            if (string.Equals(Provider, "osm", StringComparison.OrdinalIgnoreCase))
+            {
+                if (Latitude is double lat && Longitude is double lon)
+                {
+                    return $"https://www.openstreetmap.org/directions?to={lat.ToString(CultureInfo.InvariantCulture)}%2C{lon.ToString(CultureInfo.InvariantCulture)}";
+                }
+                return $"https://www.openstreetmap.org/search?query={Uri.EscapeDataString(Address ?? "")}";
+            }
+            return $"https://www.google.com/maps/dir/?api=1&destination={Uri.EscapeDataString(QueryTarget)}";
+        }
+    }
+}

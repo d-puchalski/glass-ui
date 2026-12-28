@@ -1,0 +1,24 @@
+<div class="@("glass-gallery " + Class)">
+    @for (var i = 0; i < Items.Count; i++)
+    {
+        var item = Items[i];
+        var dialogId = $"{GalleryId}-{i}";
+        <button type="button" class="glass-thumb" command="show-modal" commandfor="@dialogId" aria-label="@item.Alt">
+            <img src="@item.Src" alt="@item.Alt" loading="lazy" />
+        </button>
+        <GlassDialog Id="@dialogId" Title="@item.Alt" MaxWidth="44rem">
+            <img src="@item.Src" alt="@item.Alt" class="w-100 rounded-3" style="max-height: 70vh; object-fit: contain;" />
+        </GlassDialog>
+    }
+</div>
+
+@code {
+    public sealed record ImageItem(string Src, string Alt);
+
+    [Parameter, EditorRequired] public IReadOnlyList<ImageItem> Items { get; set; } = [];
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private string? _generatedId;
+    private string GalleryId => Id ?? (_generatedId ??= $"glass-lb-{Guid.NewGuid():N}");
+}

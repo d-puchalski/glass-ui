@@ -1,0 +1,32 @@
+<div class="@("wiz-field " + Css)">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="wiz-label">@Label</span>
+    }
+    <div class="file-pick">
+        <input id="@FieldId" name="@Name" type="file" accept="@Accept" multiple="@Multiple" />
+        <label for="@FieldId" class="file-pick-btn">
+            <GlassIcon Name="@Icon" Size="16" />
+            <span>@ButtonLabel</span>
+        </label>
+        @if (!string.IsNullOrWhiteSpace(Hint))
+        {
+            <span class="file-pick-name">@Hint</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string ButtonLabel { get; set; } = "Choose file";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Accept { get; set; }
+    [Parameter] public bool Multiple { get; set; }
+    [Parameter] public string Icon { get; set; } = "upload";
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-file-{Guid.NewGuid():N}");
+}

@@ -7,110 +7,63 @@
         <div class="dash-stage-icon"><GlassIcon Name="layers" Size="22" /></div>
         <div>
             <h1 class="dash-stage-title mb-0">Tiles, Segments, Accordions & Ratings</h1>
-            <p class="dash-stage-desc mb-0">Pure CSS interactive controls: <code>.wiz-kinds</code>, <code>.pb-segments</code>, <code>.pf-chips</code>, <code>.ofr-list</code>, and <code>.rv-stars</code>.</p>
+            <p class="dash-stage-desc mb-0">Pure CSS interactive components: <code>&lt;GlassTiles /&gt;</code>, <code>&lt;GlassSegments /&gt;</code>, <code>&lt;GlassChips /&gt;</code>, <code>&lt;GlassAccordionItem /&gt;</code>, and <code>&lt;GlassRating /&gt;</code>.</p>
         </div>
     </div>
 
-    <section class="pd-card wiz-form d-flex flex-column gap-5">
-        <div class="wiz-field">
-            <span class="wiz-label">Choice tiles (.wiz-kinds)</span>
-            <div class="wiz-kinds">
-                <label class="wiz-kind">
-                    <input type="radio" name="demo-kind" value="direct" class="visually-hidden" checked />
-                    <span class="wiz-kind-icon"><GlassIcon Name="truck" Size="20" /></span>
-                    <span class="wiz-kind-text d-flex flex-column">
-                        <strong>Direct driveway access</strong>
-                        <small>Vehicle can park directly in front of the building or gate.</small>
-                    </span>
-                </label>
-                <label class="wiz-kind">
-                    <input type="radio" name="demo-kind" value="carry" class="visually-hidden" />
-                    <span class="wiz-kind-icon"><GlassIcon Name="package" Size="20" /></span>
-                    <span class="wiz-kind-text d-flex flex-column">
-                        <strong>Carry-out required</strong>
-                        <small>Crew carries items down from upper floors or courtyard.</small>
-                    </span>
-                </label>
-            </div>
-        </div>
+    <GlassCard Class="wiz-form d-flex flex-column gap-5">
+        <GlassTiles Name="demo-kind" Label="Choice tiles" Items="@TileItems" Value="direct" />
+
+        <GlassSegments Name="demo-seg" Label="Segmented pill control" Items="@SegmentItems" Value="asap" />
+
+        <GlassChips Name="demo-chips" Label="Multi-select chips" Items="@ChipItems" />
 
         <div class="wiz-field">
-            <span class="wiz-label">Segmented pill control (.pb-segments)</span>
-            <div class="pb-segments">
-                <label class="pb-segment"><input type="radio" name="demo-seg" class="visually-hidden" checked /><span>As soon as possible</span></label>
-                <label class="pb-segment"><input type="radio" name="demo-seg" class="visually-hidden" /><span>This week</span></label>
-                <label class="pb-segment"><input type="radio" name="demo-seg" class="visually-hidden" /><span>Specific date</span></label>
-                <label class="pb-segment"><input type="radio" name="demo-seg" class="visually-hidden" /><span>Flexible</span></label>
-            </div>
-        </div>
-
-        <div class="wiz-field">
-            <span class="wiz-label">Multi-select chips (.pf-chips)</span>
-            <div class="pf-chips">
-                <label class="pf-chip"><input type="checkbox" class="visually-hidden" checked /><GlassIcon Name="check" Size="14" /><span>Furniture</span></label>
-                <label class="pf-chip"><input type="checkbox" class="visually-hidden" checked /><GlassIcon Name="check" Size="14" /><span>Rubble</span></label>
-                <label class="pf-chip"><input type="checkbox" class="visually-hidden" /><GlassIcon Name="check" Size="14" /><span>Electronics</span></label>
-                <label class="pf-chip"><input type="checkbox" class="visually-hidden" /><GlassIcon Name="check" Size="14" /><span>Green waste</span></label>
-            </div>
-        </div>
-
-        <div class="wiz-field">
-            <span class="wiz-label">Expandable parameter rows (.ofr-list)</span>
+            <span class="wiz-label">Expandable parameter rows</span>
             <div class="ofr-list">
-                <details class="ofr" open>
-                    <summary class="ofr-head is-set">
-                        <span class="ofr-icon"><GlassIcon Name="mapPin" Size="18" /></span>
-                        <span class="ofr-text">
-                            <small>Location</small>
-                            <strong>12 Main Street, New York</strong>
-                        </span>
-                        <span class="ofr-state ofr-ok"><GlassIcon Name="check" Size="13" /></span>
-                        <span class="ofr-edit"><GlassIcon Name="chevronDown" Size="16" /></span>
-                    </summary>
-                    <div class="ofr-body">
-                        <GlassField Name="zip" Label="Postal code" Value="10001" Css="w-100" />
-                    </div>
-                </details>
-                <details class="ofr">
-                    <summary class="ofr-head is-missing">
-                        <span class="ofr-icon"><GlassIcon Name="shield" Size="18" /></span>
-                        <span class="ofr-text">
-                            <small>Billing details</small>
-                            <strong>Add Tax ID</strong>
-                        </span>
-                        <span class="ofr-state ofr-warn"><GlassIcon Name="alert" Size="13" /></span>
-                        <span class="ofr-edit"><GlassIcon Name="chevronDown" Size="16" /></span>
-                    </summary>
-                    <div class="ofr-body">
-                        <GlassField Name="taxId" Label="Tax ID" Placeholder="US-123456789" Css="w-100" />
-                    </div>
-                </details>
+                <GlassAccordionItem Icon="mapPin" Label="Location" Summary="12 Main Street, New York" IsSet="true" Open="true">
+                    <GlassField Name="zip" Label="Postal code" Value="10001" Css="w-100" />
+                </GlassAccordionItem>
+
+                <GlassAccordionItem Icon="shield" Label="Billing details" Summary="Add Tax ID" IsSet="false">
+                    <GlassField Name="taxId" Label="Tax ID" Placeholder="US-123456789" Css="w-100" />
+                </GlassAccordionItem>
             </div>
         </div>
 
-        <div class="wiz-field">
-            <span class="wiz-label">Star rating (.rv-stars)</span>
-            <div class="rv-row">
-                <div class="rv-stars">
-                    <input type="radio" id="st5" name="stars" value="5" class="visually-hidden" checked /><label for="st5">★</label>
-                    <input type="radio" id="st4" name="stars" value="4" class="visually-hidden" /><label for="st4">★</label>
-                    <input type="radio" id="st3" name="stars" value="3" class="visually-hidden" /><label for="st3">★</label>
-                    <input type="radio" id="st2" name="stars" value="2" class="visually-hidden" /><label for="st2">★</label>
-                    <input type="radio" id="st1" name="stars" value="1" class="visually-hidden" /><label for="st1">★</label>
-                </div>
-                <span class="text-sm fg-2">Pure CSS — works in SSR with zero JavaScript.</span>
-            </div>
-        </div>
-    </section>
+        <GlassRating Name="stars" Label="Star rating" Value="5" Hint="Pure CSS — works in SSR with zero JavaScript." />
+    </GlassCard>
 
     <CodeSnippet Code="@SampleCode" />
 </div>
 
 @code {
+    private static readonly GlassTiles.Item[] TileItems =
+    [
+        new("direct", "Direct driveway access", "Vehicle can park directly in front of the building or gate.", Icon: "truck"),
+        new("carry", "Carry-out required", "Crew carries items down from upper floors or courtyard.", Icon: "package"),
+    ];
+
+    private static readonly GlassSegments.Item[] SegmentItems =
+    [
+        new("asap", "As soon as possible"),
+        new("week", "This week"),
+        new("date", "Specific date"),
+        new("flex", "Flexible"),
+    ];
+
+    private static readonly GlassChips.Item[] ChipItems =
+    [
+        new("furniture", "Furniture", Checked: true),
+        new("rubble", "Rubble", Checked: true),
+        new("electronics", "Electronics"),
+        new("green", "Green waste"),
+    ];
+
     private const string SampleCode = """
-        <div class="pb-segments">
-            <label class="pb-segment"><input type="radio" name="term" value="asap" class="visually-hidden" checked /><span>Urgent</span></label>
-            <label class="pb-segment"><input type="radio" name="term" value="week" class="visually-hidden" /><span>This week</span></label>
-        </div>
+        <GlassTiles Name="access" Label="Access type" Items="@TileItems" Value="direct" />
+        <GlassSegments Name="term" Label="Timeline" Items="@SegmentItems" Value="asap" />
+        <GlassChips Name="tags" Label="Categories" Items="@ChipItems" />
+        <GlassRating Name="stars" Label="Rating" Value="5" />
         """;
 }

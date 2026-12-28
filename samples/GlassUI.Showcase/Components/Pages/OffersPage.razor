@@ -7,110 +7,185 @@
         <div class="dash-stage-icon"><GlassIcon Name="dollar" Size="22" /></div>
         <div>
             <h1 class="dash-stage-title mb-0">Offers, Checkout & Pricing</h1>
-            <p class="dash-stage-desc mb-0">Valuation highlight <code>.mp-ai-hero</code>, 3-column offer cards <code>.shop-firm</code>, checkout summary <code>.shop-checkout</code>, and pricing plans <code>.sub-plans</code>.</p>
+            <p class="dash-stage-desc mb-0">Built with <code>&lt;GlassCard /&gt;</code>, <code>&lt;GlassBadge /&gt;</code>, and <code>&lt;GlassButton /&gt;</code>. Each panel includes its copy-paste code below.</p>
         </div>
     </div>
 
-    <div class="mp-ai-hero d-flex flex-column gap-2">
-        <span class="mp-ai-hero-kicker">AI Price Estimate</span>
-        <div class="d-flex flex-wrap align-items-baseline gap-3">
-            <span class="mp-ai-hero-price">$140 – $190</span>
-            <span class="mp-ai-pill">~3.5 m³</span>
-            <span class="mp-ai-pill">Turnaround: 24h</span>
+    <!-- 1. AI Price Estimate -->
+    <div class="d-flex flex-column gap-3">
+        <div class="mp-ai-hero d-flex flex-column gap-2">
+            <span class="mp-ai-hero-kicker">AI Price Estimate</span>
+            <div class="d-flex flex-wrap align-items-baseline gap-3">
+                <span class="mp-ai-hero-price">$140 – $190</span>
+                <GlassBadge Variant="pill">~3.5 m³</GlassBadge>
+                <GlassBadge Variant="pill">Turnaround: 24h</GlassBadge>
+            </div>
         </div>
+        <CodeSnippet Title="AI Price Estimate panel" Code="@AiHeroCode" />
     </div>
 
-    <section class="shop w-100">
-        <article class="pd-card shop-firm">
+    <!-- 2. Offer Card -->
+    <div class="d-flex flex-column gap-3">
+        <GlassCard Class="shop-firm">
             <div class="dash-avatar">ET</div>
             <div class="shop-firm-main">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <strong>EcoTrans Logistics</strong>
-                    <span class="shop-pro">PRO</span>
+                    <GlassBadge Variant="pro">PRO</GlassBadge>
                 </div>
                 <p class="shop-firm-text">Full pickup and disposal within 24h, complete compliance paperwork, and insured transport.</p>
                 <p class="shop-state is-free">● Available tomorrow from 08:00</p>
                 <div class="shop-slots">
-                    <button type="button" class="shop-slot">08:00</button>
-                    <button type="button" class="shop-slot">10:30</button>
-                    <button type="button" class="shop-slot">14:00</button>
+                    <GlassButton Variant="slot">08:00</GlassButton>
+                    <GlassButton Variant="slot">10:30</GlassButton>
+                    <GlassButton Variant="slot">14:00</GlassButton>
                 </div>
             </div>
             <div class="shop-firm-side">
                 <div class="shop-price">$175</div>
                 <div class="shop-price-note">all-inclusive, no hidden fees</div>
-                <button type="button" class="btn btn-solid theme-primary mt-1">Select offer</button>
+                <GlassButton Class="mt-1">Select offer</GlassButton>
             </div>
-        </article>
+        </GlassCard>
+        <CodeSnippet Title="Offer Card panel" Code="@OfferCardCode" />
+    </div>
 
-        <div class="pd-card shop-checkout">
-            <h2 class="pd-title mb-0">Order Summary</h2>
+    <!-- 3. Order Summary / Checkout -->
+    <div class="d-flex flex-column gap-3">
+        <GlassCard Title="Order Summary" Class="shop-checkout">
             <dl class="shop-lines mb-0">
                 <div><dt>Service</dt><dd>Pickup & Disposal — Downtown</dd></div>
                 <div><dt>Provider</dt><dd>EcoTrans Logistics</dd></div>
                 <div class="shop-total"><dt>Total due</dt><dd>$175.00</dd></div>
             </dl>
             <p class="shop-pay"><GlassIcon Name="shield" Size="18" /> Protected payment — funds are released only after pickup confirmation.</p>
-        </div>
-    </section>
+        </GlassCard>
+        <CodeSnippet Title="Order Summary panel" Code="@CheckoutCode" />
+    </div>
 
-    <section class="sub-plans">
-        <article class="pd-card sub-plan-card">
-            <div class="sub-plan-name">Starter</div>
-            <div class="sub-price-box">
-                <div class="sub-price-row"><span class="sub-price">$0</span><span class="sub-price-unit">/ mo</span></div>
-            </div>
-            <ul class="sub-features list-unstyled mb-0">
-                <li><GlassIcon Name="check" Size="15" /><span>Up to 5 requests per month</span></li>
-                <li><GlassIcon Name="check" Size="15" /><span>Email notifications</span></li>
-            </ul>
-            <button type="button" class="btn btn-outline theme-primary mt-auto">Choose</button>
-        </article>
+    <!-- 4. Pricing Plans -->
+    <div class="d-flex flex-column gap-3">
+        <section class="sub-plans">
+            <GlassCard Class="sub-plan-card">
+                <div class="sub-plan-name">Starter</div>
+                <div class="sub-price-box">
+                    <div class="sub-price-row"><span class="sub-price">$0</span><span class="sub-price-unit">/ mo</span></div>
+                </div>
+                <ul class="sub-features list-unstyled mb-0">
+                    <li><GlassIcon Name="check" Size="15" /><span>Up to 5 requests per month</span></li>
+                    <li><GlassIcon Name="check" Size="15" /><span>Email notifications</span></li>
+                </ul>
+                <GlassButton Variant="outline" Class="mt-auto">Choose</GlassButton>
+            </GlassCard>
 
-        <article class="pd-card sub-plan-card is-featured">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="sub-plan-name">Pro</div>
-                <span class="shop-pro">POPULAR</span>
-            </div>
-            <div class="sub-price-box">
-                <div class="sub-price-row"><span class="sub-price">$39</span><span class="sub-price-unit">/ mo</span></div>
-            </div>
-            <ul class="sub-features list-unstyled mb-0">
-                <li><GlassIcon Name="check" Size="15" /><span>Unlimited offers</span></li>
-                <li><GlassIcon Name="check" Size="15" /><span>SMS + WhatsApp alerts</span></li>
-                <li><GlassIcon Name="check" Size="15" /><span>Priority listing badge</span></li>
-            </ul>
-            <button type="button" class="btn btn-solid theme-primary mt-auto">Choose Pro</button>
-        </article>
+            <GlassCard Class="sub-plan-card is-featured">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="sub-plan-name">Pro</div>
+                    <GlassBadge Variant="pro">POPULAR</GlassBadge>
+                </div>
+                <div class="sub-price-box">
+                    <div class="sub-price-row"><span class="sub-price">$39</span><span class="sub-price-unit">/ mo</span></div>
+                </div>
+                <ul class="sub-features list-unstyled mb-0">
+                    <li><GlassIcon Name="check" Size="15" /><span>Unlimited offers</span></li>
+                    <li><GlassIcon Name="check" Size="15" /><span>SMS + WhatsApp alerts</span></li>
+                    <li><GlassIcon Name="check" Size="15" /><span>Priority listing badge</span></li>
+                </ul>
+                <GlassButton Class="mt-auto">Choose Pro</GlassButton>
+            </GlassCard>
 
-        <article class="pd-card sub-plan-card">
-            <div class="sub-plan-name">Enterprise</div>
-            <div class="sub-price-box">
-                <div class="sub-price-row"><span class="sub-price">$129</span><span class="sub-price-unit">/ mo</span></div>
-            </div>
-            <ul class="sub-features list-unstyled mb-0">
-                <li><GlassIcon Name="check" Size="15" /><span>Dedicated API + SSO</span></li>
-                <li><GlassIcon Name="check" Size="15" /><span>Onboarding specialist</span></li>
-            </ul>
-            <button type="button" class="btn btn-outline theme-primary mt-auto">Contact sales</button>
-        </article>
-    </section>
-
-    <CodeSnippet Code="@SampleCode" />
+            <GlassCard Class="sub-plan-card">
+                <div class="sub-plan-name">Enterprise</div>
+                <div class="sub-price-box">
+                    <div class="sub-price-row"><span class="sub-price">$129</span><span class="sub-price-unit">/ mo</span></div>
+                </div>
+                <ul class="sub-features list-unstyled mb-0">
+                    <li><GlassIcon Name="check" Size="15" /><span>Dedicated API + SSO</span></li>
+                    <li><GlassIcon Name="check" Size="15" /><span>Onboarding specialist</span></li>
+                </ul>
+                <GlassButton Variant="outline" Class="mt-auto">Contact sales</GlassButton>
+            </GlassCard>
+        </section>
+        <CodeSnippet Title="Pricing Plans panel" Code="@PricingPlansCode" />
+    </div>
 </div>
 
 @code {
-    private const string SampleCode = """
-        <article class="pd-card shop-firm">
+    private const string AiHeroCode = """
+        <div class="mp-ai-hero d-flex flex-column gap-2">
+            <span class="mp-ai-hero-kicker">AI Price Estimate</span>
+            <div class="d-flex flex-wrap align-items-baseline gap-3">
+                <span class="mp-ai-hero-price">$140 – $190</span>
+                <GlassBadge Variant="pill">~3.5 m³</GlassBadge>
+                <GlassBadge Variant="pill">Turnaround: 24h</GlassBadge>
+            </div>
+        </div>
+        """;
+
+    private const string OfferCardCode = """
+        <GlassCard Class="shop-firm">
             <div class="dash-avatar">ET</div>
             <div class="shop-firm-main">
-                <strong>EcoTrans Logistics</strong>
-                <p class="shop-firm-text">Short offer description...</p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <strong>EcoTrans Logistics</strong>
+                    <GlassBadge Variant="pro">PRO</GlassBadge>
+                </div>
+                <p class="shop-firm-text">Full pickup and disposal within 24h...</p>
+                <p class="shop-state is-free">● Available tomorrow from 08:00</p>
+                <div class="shop-slots">
+                    <GlassButton Variant="slot">08:00</GlassButton>
+                    <GlassButton Variant="slot">10:30</GlassButton>
+                    <GlassButton Variant="slot">14:00</GlassButton>
+                </div>
             </div>
             <div class="shop-firm-side">
                 <div class="shop-price">$175</div>
-                <button class="btn btn-solid theme-primary">Select</button>
+                <div class="shop-price-note">all-inclusive, no hidden fees</div>
+                <GlassButton Class="mt-1">Select offer</GlassButton>
             </div>
-        </article>
+        </GlassCard>
+        """;
+
+    private const string CheckoutCode = """
+        <GlassCard Title="Order Summary" Class="shop-checkout">
+            <dl class="shop-lines mb-0">
+                <div><dt>Service</dt><dd>Pickup & Disposal — Downtown</dd></div>
+                <div><dt>Provider</dt><dd>EcoTrans Logistics</dd></div>
+                <div class="shop-total"><dt>Total due</dt><dd>$175.00</dd></div>
+            </dl>
+            <p class="shop-pay">
+                <GlassIcon Name="shield" Size="18" />
+                Protected payment — funds are released only after pickup confirmation.
+            </p>
+        </GlassCard>
+        """;
+
+    private const string PricingPlansCode = """
+        <section class="sub-plans">
+            <GlassCard Class="sub-plan-card">
+                <div class="sub-plan-name">Starter</div>
+                <div class="sub-price-box">
+                    <div class="sub-price-row"><span class="sub-price">$0</span><span class="sub-price-unit">/ mo</span></div>
+                </div>
+                <ul class="sub-features list-unstyled mb-0">
+                    <li><GlassIcon Name="check" Size="15" /><span>Up to 5 requests per month</span></li>
+                </ul>
+                <GlassButton Variant="outline" Class="mt-auto">Choose</GlassButton>
+            </GlassCard>
+
+            <GlassCard Class="sub-plan-card is-featured">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="sub-plan-name">Pro</div>
+                    <GlassBadge Variant="pro">POPULAR</GlassBadge>
+                </div>
+                <div class="sub-price-box">
+                    <div class="sub-price-row"><span class="sub-price">$39</span><span class="sub-price-unit">/ mo</span></div>
+                </div>
+                <ul class="sub-features list-unstyled mb-0">
+                    <li><GlassIcon Name="check" Size="15" /><span>Unlimited offers</span></li>
+                </ul>
+                <GlassButton Class="mt-auto">Choose Pro</GlassButton>
+            </GlassCard>
+        </section>
         """;
 }

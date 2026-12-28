@@ -1,0 +1,22 @@
+<div class="@("wiz-field " + Css)">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="wiz-label" for="@FieldId">@Label</label>
+    }
+    <div class="glass-search-wrap">
+        <span class="glass-search-icon"><GlassIcon Name="search" Size="16" /></span>
+        <input id="@FieldId" name="@Name" type="search" value="@Value" placeholder="@Placeholder" class="wiz-input" aria-label="@(Label ?? Placeholder)" />
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Name { get; set; } = "q";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "Search...";
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-search-{Guid.NewGuid():N}");
+}

@@ -1,0 +1,38 @@
+<ul class="@("glass-tree " + Class)">
+    @foreach (var node in Nodes)
+    {
+        <li>
+            @if (node.Children is { Count: > 0 })
+            {
+                <details open="@node.Open">
+                    <summary class="glass-tree-summary">
+                        <span class="glass-tree-caret"><GlassIcon Name="chevronDown" Size="14" /></span>
+                        @if (node.Icon is not null)
+                        {
+                            <span class="glass-tree-icon"><GlassIcon Name="@node.Icon" Size="13" /></span>
+                        }
+                        <span>@node.Label</span>
+                    </summary>
+                    <GlassTree Nodes="@node.Children" />
+                </details>
+            }
+            else
+            {
+                <span class="glass-tree-leaf">
+                    @if (node.Icon is not null)
+                    {
+                        <GlassIcon Name="@node.Icon" Size="15" />
+                    }
+                    <span>@node.Label</span>
+                </span>
+            }
+        </li>
+    }
+</ul>
+
+@code {
+    public sealed record Node(string Label, string? Icon = null, IReadOnlyList<Node>? Children = null, bool Open = false);
+
+    [Parameter, EditorRequired] public IReadOnlyList<Node> Nodes { get; set; } = [];
+    [Parameter] public string? Class { get; set; }
+}

@@ -1,0 +1,23 @@
+<div class="@("wiz-field " + Css)">
+    <label class="wiz-label" for="@FieldId">@Label</label>
+    <div class="glass-color-wrap">
+        <input id="@FieldId" name="@Name" type="color" value="@Value" class="glass-color-input" data-color-input />
+        <code class="text-sm fg-2" data-color-value>@Value.ToUpperInvariant()</code>
+    </div>
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string Value { get; set; } = "#2563eb";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-color-{Guid.NewGuid():N}");
+}

@@ -1,0 +1,52 @@
+@using System.Globalization
+
+@if (Variant == "ring")
+{
+    var r = 36;
+    var c = 2 * Math.PI * r;
+    var dash = c * (Pct / 100.0);
+    <div class="@("glass-ring-wrap " + Class)" style="@($"width: {Size}px; height: {Size}px;")" role="progressbar" aria-valuenow="@Value" aria-valuemin="0" aria-valuemax="@Max">
+        <svg viewBox="0 0 88 88" width="@Size" height="@Size">
+            <circle cx="44" cy="44" r="@r" fill="none" stroke="color-mix(in srgb, var(--bs-fg-body) 12%, transparent)" stroke-width="8" />
+            <circle cx="44" cy="44" r="@r" fill="none" stroke="var(--bs-primary-bg)" stroke-width="8"
+                    stroke-linecap="round"
+                    stroke-dasharray="@($"{dash.ToString("0.##", CultureInfo.InvariantCulture)} {c.ToString("0.##", CultureInfo.InvariantCulture)}")"
+                    transform="rotate(-90 44 44)"
+                    class="ring-value" />
+        </svg>
+        @if (ShowValue)
+        {
+            <span class="glass-ring-label">@($"{Math.Round(Pct)}%")</span>
+        }
+    </div>
+}
+else
+{
+    <div class="@("glass-progress " + Class)">
+        @if (!string.IsNullOrWhiteSpace(Label) || ShowValue)
+        {
+            <div class="d-flex justify-content-between align-items-baseline gap-2 text-sm">
+                <span class="fw-semibold">@Label</span>
+                @if (ShowValue)
+                {
+                    <span class="fg-2">@($"{Math.Round(Pct)}%")</span>
+                }
+            </div>
+        }
+        <div class="glass-progress-track" role="progressbar" aria-valuenow="@Value" aria-valuemin="0" aria-valuemax="@Max">
+            <div class="glass-progress-fill" style="@($"width: {Pct.ToString("0.##", CultureInfo.InvariantCulture)}%;")"></div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public double Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter] public string Variant { get; set; } = "bar";
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public bool ShowValue { get; set; } = true;
+    [Parameter] public int Size { get; set; } = 92;
+    [Parameter] public string? Class { get; set; }
+
+    private double Pct => Max <= 0 ? 0 : Math.Clamp(Value / Max * 100.0, 0, 100);
+}

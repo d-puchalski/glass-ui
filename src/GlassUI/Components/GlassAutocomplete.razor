@@ -1,0 +1,30 @@
+<div class="@("wiz-field " + Css)">
+    <label class="wiz-label" for="@FieldId">@Label@(Required ? " *" : "")</label>
+    <input id="@FieldId" name="@Name" list="@ListId" value="@Value" placeholder="@Placeholder" required="@Required" class="wiz-input" autocomplete="off" />
+    <datalist id="@ListId">
+        @foreach (var item in Options)
+        {
+            <option value="@item" />
+        }
+    </datalist>
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<string> Options { get; set; } = [];
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public string Css { get; set; } = "";
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-auto-{Guid.NewGuid():N}");
+    private string ListId => $"{FieldId}-list";
+}

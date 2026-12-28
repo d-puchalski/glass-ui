@@ -1,0 +1,28 @@
+<ol class="@("glass-timeline " + Class)">
+    @foreach (var item in Items)
+    {
+        <li class="glass-timeline-item">
+            <span class="glass-timeline-dot"><GlassIcon Name="@(item.Icon ?? "checkCircle")" Size="15" /></span>
+            <div class="glass-timeline-body">
+                <div class="d-flex flex-wrap align-items-baseline gap-2">
+                    <strong>@item.Title</strong>
+                    @if (!string.IsNullOrWhiteSpace(item.Time))
+                    {
+                        <span class="text-xs fg-3">@item.Time</span>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(item.Description))
+                {
+                    <p class="text-sm fg-2 mb-0">@item.Description</p>
+                }
+            </div>
+        </li>
+    }
+</ol>
+
+@code {
+    public sealed record Item(string Title, string? Description = null, string? Time = null, string? Icon = null);
+
+    [Parameter, EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
+    [Parameter] public string? Class { get; set; }
+}

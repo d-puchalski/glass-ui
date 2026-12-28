@@ -1,0 +1,12 @@
+<div class="@("glass-toast pos-" + Position + " " + Class)">
+    <GlassNotice Text="@Text" Kind="@Kind" Dismissible="@Dismissible" CloseLabel="@CloseLabel" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Kind { get; set; } = "info";
+    [Parameter] public string Position { get; set; } = "bottom-end";
+    [Parameter] public bool Dismissible { get; set; }
+    [Parameter] public string CloseLabel { get; set; } = "Close";
+    [Parameter] public string? Class { get; set; }
+}

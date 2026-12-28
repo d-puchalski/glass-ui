@@ -1,13 +1,13 @@
 @page "/components/fields"
 
-<PageTitle>EditForm & Validation — GlassUI</PageTitle>
+<PageTitle>Forms & Validation — GlassUI</PageTitle>
 
 <div class="d-flex flex-column gap-5">
     <div class="dash-stage-head">
         <div class="dash-stage-icon"><GlassIcon Name="checkCircle" Size="22" /></div>
         <div>
-            <h1 class="dash-stage-title mb-0">Native Blazor <code class="showcase-code">EditForm</code> & Validation</h1>
-            <p class="dash-stage-desc mb-0">Real SSR form using <code>DataAnnotationsValidator</code>, <code>InputText</code>, <code>InputNumber</code>, <code>InputSelect</code>, <code>InputTextArea</code>, and <code>InputCheckbox</code> (<code>.glass-switch</code> / <code>.auth-check</code>).</p>
+            <h1 class="dash-stage-title mb-0">Form Fields & Real Validation</h1>
+            <p class="dash-stage-desc mb-0">SSR <code>EditForm</code> with <code>novalidate</code>, <code>DataAnnotationsValidator</code>, <code>IValidatableObject</code> cross-field rules, <code>&lt;GlassValidationSummary /&gt;</code>, and per-field error highlights.</p>
         </div>
     </div>
 
@@ -16,80 +16,75 @@
         <GlassNotice Text="@SavedSummary" Kind="success" Dismissible="false" />
     }
 
-    <EditForm Model="Model" FormName="demo-fields" OnValidSubmit="HandleValidSubmit" Enhance class="wiz-form">
+    <EditForm Model="Model" FormName="demo-fields" OnValidSubmit="HandleValidSubmit" Enhance novalidate class="wiz-form">
         <DataAnnotationsValidator />
 
-        <section class="pd-card d-flex flex-column gap-4">
-            <h2 class="pd-title mb-0">Blazor SSR Validated Form</h2>
+        <GlassCard Title="Try submitting empty or invalid values (e.g. Budget > 10,000 with Receipt)" Class="d-flex flex-column gap-4">
+            <GlassValidationSummary Title="Please fix the following errors" />
 
             <div class="grid gap-4">
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="f-name">Company name *</label>
-                    <InputText id="f-name" @bind-Value="Model.CompanyName" class="wiz-input" placeholder="EcoTrans LLC" />
-                    <ValidationMessage For="() => Model.CompanyName" />
-                </div>
+                <GlassTextField id="f-name"
+                                Label="Company name"
+                                @bind-Value="Model.CompanyName"
+                                Placeholder="EcoTrans LLC"
+                                Required="true"
+                                Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="f-email">Email address *</label>
-                    <InputText id="f-email" @bind-Value="Model.Email" type="email" class="wiz-input" placeholder="hello@company.com" />
-                    <ValidationMessage For="() => Model.Email" />
-                </div>
+                <GlassTextField id="f-email"
+                                Label="Email address"
+                                Type="email"
+                                @bind-Value="Model.Email"
+                                Placeholder="hello@company.com"
+                                Required="true"
+                                Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="f-budget">Budget (USD) *</label>
-                    <div class="wiz-input-group">
-                        <InputNumber id="f-budget" @bind-Value="Model.Budget" class="wiz-input" />
-                        <span class="wiz-addon">USD</span>
-                    </div>
-                    <ValidationMessage For="() => Model.Budget" />
-                </div>
+                <GlassNumberField id="f-budget"
+                                  Label="Budget (USD)"
+                                  @bind-Value="Model.Budget"
+                                  Addon="USD"
+                                  Required="true"
+                                  Hint="Values over $10,000 require VAT Invoice."
+                                  Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-6">
-                    <label class="wiz-label" for="f-plan">Billing type (InputSelect)</label>
-                    <InputSelect id="f-plan" @bind-Value="Model.BillingType" class="form-select">
-                        <option value="invoice">VAT Invoice</option>
-                        <option value="proforma">Proforma Invoice</option>
-                        <option value="receipt">Receipt</option>
-                    </InputSelect>
-                </div>
+                <GlassSelect id="f-plan"
+                             Label="Billing type"
+                             @bind-Value="Model.BillingType"
+                             Items="@BillingOptions"
+                             Required="true"
+                             Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-6">
-                    <label class="wiz-label" for="f-pass">Password with reveal (.pw-field)</label>
-                    <div class="pw-field">
-                        <input id="f-pass" type="password" class="wiz-input" value="SecretPassword123" />
-                        <button type="button" class="pw-toggle" aria-pressed="false" aria-label="Toggle password visibility">
-                            <span class="pw-show"><GlassIcon Name="eye" Size="18" /></span>
-                            <span class="pw-hide"><GlassIcon Name="eyeOff" Size="18" /></span>
-                        </button>
-                    </div>
-                </div>
+                <GlassDateField id="f-date"
+                                Label="Start date"
+                                @bind-Value="Model.StartDate"
+                                Min="@TodayIso"
+                                Required="true"
+                                Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12">
-                    <label class="wiz-label" for="f-desc">Notes (InputTextArea)</label>
-                    <InputTextArea id="f-desc" @bind-Value="Model.Notes" rows="3" class="wiz-input" placeholder="Additional details for the team..." />
-                </div>
+                <GlassPasswordField id="f-pass"
+                                    Label="Account password"
+                                    @bind-Value="Model.Password"
+                                    Placeholder="Min. 8 characters"
+                                    Required="true"
+                                    Css="g-col-12 md:g-col-4" />
+
+                <GlassTextArea id="f-desc"
+                               Label="Notes"
+                               @bind-Value="Model.Notes"
+                               Rows="3"
+                               Placeholder="Optional details (max 300 characters)..."
+                               Css="g-col-12" />
             </div>
 
-            <div class="d-flex flex-wrap align-items-center gap-5 pt-1">
-                <label class="d-inline-flex align-items-center gap-2" style="cursor: pointer;">
-                    <InputCheckbox @bind-Value="Model.AutoNotify" class="glass-switch" />
-                    <span class="fw-semibold">Email notifications (.glass-switch)</span>
-                </label>
-
-                <label class="d-inline-flex align-items-center gap-2" style="cursor: pointer;">
-                    <InputCheckbox @bind-Value="Model.AcceptTerms" class="auth-check" />
-                    <span>I accept the terms (.auth-check)</span>
-                </label>
+            <div class="d-flex flex-wrap align-items-start gap-5 pt-1">
+                <GlassCheckbox @bind-Value="Model.AutoNotify" Label="Email notifications" Switch="true" />
+                <GlassCheckbox @bind-Value="Model.AcceptTerms" Label="I accept the terms and privacy policy" />
             </div>
-            <ValidationMessage For="() => Model.AcceptTerms" />
 
-            <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                <button type="submit" class="btn btn-solid theme-primary">
-                    <GlassIcon Name="check" Size="16" />
-                    <span>Submit & Validate (SSR)</span>
-                </button>
+            <div class="d-flex flex-wrap justify-content-end gap-2 pt-2 border-top">
+                <GlassButton Variant="outline" Href="/components/fields">Reset</GlassButton>
+                <GlassButton Type="submit" Icon="check">Submit & Validate (SSR)</GlassButton>
             </div>
-        </section>
+        </GlassCard>
     </EditForm>
 
     <CodeSnippet Code="@SampleCode" />
@@ -101,16 +96,26 @@
 
     private string? SavedSummary { get; set; }
 
+    private string TodayIso => DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+
+    private static readonly GlassSelect<string>.Option[] BillingOptions =
+    [
+        new("invoice", "VAT Invoice", Icon: "layers"),
+        new("proforma", "Proforma Invoice", Icon: "package"),
+        new("receipt", "Receipt", Icon: "dollar"),
+    ];
+
     protected override void OnInitialized() => Model ??= new();
 
     private void HandleValidSubmit()
     {
-        SavedSummary = $"Saved successfully: {Model.CompanyName} ({Model.Email}), budget {Model.Budget} USD, billing: {Model.BillingType}.";
+        SavedSummary = $"Validated & saved: {Model.CompanyName} ({Model.Email}), budget {Model.Budget:N0} USD, billing: {Model.BillingType}, start: {Model.StartDate:yyyy-MM-dd}.";
     }
 
-    public sealed class DemoFormModel
+    public sealed class DemoFormModel : IValidatableObject
     {
         [Required(ErrorMessage = "Company name is required.")]
+        [StringLength(60, MinimumLength = 2, ErrorMessage = "Company name must be between 2 and 60 characters.")]
         public string CompanyName { get; set; } = "";
 
         [Required(ErrorMessage = "Email address is required.")]
@@ -120,27 +125,51 @@
         [Range(50, 100000, ErrorMessage = "Budget must be between 50 and 100,000 USD.")]
         public int Budget { get; set; } = 650;
 
+        [Required(ErrorMessage = "Please choose a billing type.")]
         public string BillingType { get; set; } = "invoice";
+
+        [Required(ErrorMessage = "Please choose a start date.")]
+        public DateOnly? StartDate { get; set; }
+
+        [Required(ErrorMessage = "Password is required.")]
+        [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
+        public string Password { get; set; } = "";
+
+        [MaxLength(300, ErrorMessage = "Notes cannot exceed 300 characters.")]
         public string? Notes { get; set; }
+
         public bool AutoNotify { get; set; } = true;
 
-        [Range(typeof(bool), "true", "true", ErrorMessage = "You must accept the terms.")]
-        public bool AcceptTerms { get; set; } = true;
+        [Range(typeof(bool), "true", "true", ErrorMessage = "You must accept the terms to continue.")]
+        public bool AcceptTerms { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (StartDate is DateOnly d && d < DateOnly.FromDateTime(DateTime.Today))
+            {
+                yield return new ValidationResult("Start date cannot be in the past.", [nameof(StartDate)]);
+            }
+
+            if (Budget > 10000 && !string.Equals(BillingType, "invoice", StringComparison.Ordinal))
+            {
+                yield return new ValidationResult("Budgets over $10,000 require a VAT Invoice billing type.", [nameof(Budget), nameof(BillingType)]);
+            }
+        }
     }
 
     private const string SampleCode = """
-        <EditForm Model="Model" FormName="my-form" OnValidSubmit="Save" Enhance class="wiz-form">
+        <EditForm Model="Model" FormName="my-form" OnValidSubmit="Save" Enhance novalidate class="wiz-form">
             <DataAnnotationsValidator />
-            <div class="wiz-field">
-                <label class="wiz-label">Company name *</label>
-                <InputText @bind-Value="Model.CompanyName" class="wiz-input" />
-                <ValidationMessage For="() => Model.CompanyName" />
-            </div>
-            <label class="d-inline-flex align-items-center gap-2">
-                <InputCheckbox @bind-Value="Model.AutoNotify" class="glass-switch" />
-                <span>Email notifications</span>
-            </label>
-            <button type="submit" class="btn btn-solid theme-primary">Save</button>
+            <GlassValidationSummary Title="Please fix the following errors" />
+
+            <GlassTextField Label="Company name" @bind-Value="Model.CompanyName" Required="true" />
+            <GlassNumberField Label="Budget" @bind-Value="Model.Budget" Addon="USD" Required="true" />
+            <GlassSelect Label="Billing type" @bind-Value="Model.BillingType" Items="@BillingOptions" Required="true" />
+            <GlassDateField Label="Start date" @bind-Value="Model.StartDate" Min="@TodayIso" Required="true" />
+            <GlassPasswordField Label="Password" @bind-Value="Model.Password" Required="true" />
+            <GlassCheckbox Label="I accept the terms" @bind-Value="Model.AcceptTerms" />
+
+            <GlassButton Type="submit" Icon="check">Submit & Validate</GlassButton>
         </EditForm>
         """;
 }

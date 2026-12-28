@@ -1,0 +1,103 @@
+@using System.Globalization
+
+<div class="@("glass-chart " + Class)">
+    @if (Type == "donut")
+    {
+        var total = Math.Max(0.0001, Data.Sum(d => Math.Max(0, d.Value)));
+        var r = 64.0;
+        var c = 2 * Math.PI * r;
+        var offset = 0.0;
+        <div class="d-flex flex-wrap align-items-center gap-5">
+            <svg viewBox="0 0 180 180" style="width: 11rem; flex: none;" role="img" aria-label="@Title">
+                @for (var i = 0; i < Data.Count; i++)
+                {
+                    var d = Data[i];
+                    var seg = Math.Max(0, d.Value) / total * c;
+                    var color = d.Color ?? Palette[i % Palette.Length];
+                    <circle cx="90" cy="90" r="@F(r)" fill="none" stroke="@color" stroke-width="24"
+                            stroke-dasharray="@($"{F(seg)} {F(c - seg)}")"
+                            stroke-dashoffset="@F(-offset)"
+                            transform="rotate(-90 90 90)" />
+                    offset += seg;
+                }
+            </svg>
+            <div class="glass-chart-legend flex-column gap-2">
+                @for (var i = 0; i < Data.Count; i++)
+                {
+                    var d = Data[i];
+                    var color = d.Color ?? Palette[i % Palette.Length];
+                    <span><span class="glass-chart-swatch" style="background: @color;"></span><strong>@d.Label</strong> — @d.Value</span>
+                }
+            </div>
+        </div>
+    }
+    else if (Type == "line")
+    {
+        var max = Math.Max(1.0, Data.DefaultIfEmpty(new("", 1)).Max(d => d.Value));
+        var w = 420.0;
+        var h = 160.0;
+        var step = Data.Count > 1 ? w / (Data.Count - 1) : 0;
+        var pts = string.Join(" ", Data.Select((d, i) => $"{F(i * step)},{F(h - d.Value / max * (h - 24) - 10)}"));
+        <svg viewBox="0 0 420 185" role="img" aria-label="@Title">
+            <line x1="0" y1="@F(h - 10)" x2="@F(w)" y2="@F(h - 10)" stroke="color-mix(in srgb, var(--bs-fg-body) 14%, transparent)" stroke-width="1" />
+            @if (Data.Count > 1)
+            {
+                <polyline fill="none" stroke="var(--bs-primary-bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="@pts" />
+            }
+            @for (var i = 0; i < Data.Count; i++)
+            {
+                var x = i * step;
+                var y = h - Data[i].Value / max * (h - 24) - 10;
+                <circle cx="@F(x)" cy="@F(y)" r="4.5" fill="var(--bs-primary-bg)" stroke="var(--bs-bg-body)" stroke-width="2" />
+                @SvgText(x, 176, Data[i].Label, "color-mix(in srgb, var(--bs-fg-body) 60%, transparent)")
+            }
+        </svg>
+    }
+    else
+    {
+        var max = Math.Max(1.0, Data.DefaultIfEmpty(new("", 1)).Max(d => d.Value));
+        var slot = Data.Count > 0 ? 420.0 / Data.Count : 420.0;
+        var barW = Math.Max(12, slot * 0.56);
+        <svg viewBox="0 0 420 185" role="img" aria-label="@Title">
+            @for (var i = 0; i < Data.Count; i++)
+            {
+                var d = Data[i];
+                var bh = Math.Max(4, d.Value / max * 135);
+                var x = i * slot + (slot - barW) / 2;
+                var y = 152 - bh;
+                var color = d.Color ?? "var(--bs-primary-bg)";
+                <rect x="@F(x)" y="@F(y)" width="@F(barW)" height="@F(bh)" rx="8" fill="@color" />
+                @SvgText(x + barW / 2, y - 6, d.Value.ToString(CultureInfo.CurrentCulture), "var(--bs-fg-body)", bold: true)
+                @SvgText(x + barW / 2, 174, d.Label, "color-mix(in srgb, var(--bs-fg-body) 60%, transparent)")
+            }
+        </svg>
+    }
+</div>
+
+@code {
+    public sealed record Point(string Label, double Value, string? Color = null);
+
+    private static readonly string[] Palette =
+    [
+        "var(--bs-primary-bg)",
+        "#10b981",
+        "#f59e0b",
+        "#ec4899",
+        "#06b6d4",
+        "#8b5cf6",
+    ];
+
+    [Parameter, EditorRequired] public IReadOnlyList<Point> Data { get; set; } = [];
+    [Parameter] public string Type { get; set; } = "bar";
+    [Parameter] public string Title { get; set; } = "Chart";
+    [Parameter] public string? Class { get; set; }
+
+    private static string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+
+    private static MarkupString SvgText(double x, double y, string label, string fill, bool bold = false)
+    {
+        var encoded = System.Net.WebUtility.HtmlEncode(label);
+        var weight = bold ? " font-weight=\"600\"" : "";
+        return new MarkupString($"<text x=\"{F(x)}\" y=\"{F(y)}\" text-anchor=\"middle\" font-size=\"11\"{weight} fill=\"{fill}\">{encoded}</text>");
+    }
+}

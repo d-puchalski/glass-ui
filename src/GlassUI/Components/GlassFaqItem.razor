@@ -1,0 +1,13 @@
+<details class="pd-card faq-item" open="@Open">
+    <summary>
+        <span>@Question</span>
+        <GlassIcon Name="chevronDown" Size="16" />
+    </summary>
+    <p class="fg-2 text-sm">@ChildContent</p>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public string Question { get; set; } = "";
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

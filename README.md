@@ -7,18 +7,13 @@ A modular **Blazor / .NET Razor Class Library (RCL)** built on Bootstrap 6 (OKLC
 ## What's Included
 
 - **Single bundled CSS (`glass-ui.bundle.css`)** combining Bootstrap 6 + all GlassUI modules, or modular source files (`tokens.css`, `themes.css`, `layout.css`, `surfaces.css`, `forms.css`, `components.css`).
-- **Light / Dark mode** (`data-bs-theme="light|dark"`) + **17 color accents** (`navy`, `mono`, `blue`, `sky`, `azure`, `ocean`, `royal`, `purple`, `amethyst`, `pink`, `burgundy`, `orange`, `bronze`, `gold`, `green`, `emerald`, `teal`).
-- **Native Blazor SSR support**: styled `<EditForm>`, `<InputText>`, `<InputDate>`, `<InputNumber>`, `<InputSelect>`, `<InputTextArea>`, `<InputCheckbox>` (`.glass-switch` & `.auth-check`), and `<ValidationMessage>`.
-- **Reusable Razor components (`GlassUI.Components`)**:
-  - `<GlassHead />` — includes `glass-ui.bundle.css` (or `glass-ui.css` when `IncludeBootstrap="false"`)
-  - `<GlassScripts />` — zero-dependency progressive enhancement JS (`glass-ui.js`: custom date picker dropdown `.bdo-cal`, `<dialog>` close on submit, `<details class="pick">`, password reveal, drag & drop highlight)
-  - `<GlassAppBar>` — floating frosted-glass navbar with pure-CSS responsive hamburger menu
-  - `<GlassSettings />` — settings cog + modal dialog for switching theme, 17 accents, and optional language
-  - `<GlassPickList>` / `<GlassChoice>` — custom dropdown with icons/flags (no heavy JS)
-  - `<GlassField>` — consistent form field wrapper
-  - `<GlassNotice>` — semantic flash/alert banners (`success`, `info`, `warning`, `error`)
-  - `<GlassStepper>` — multi-step wizard progress bar
-  - `<GlassIcon>` — 36 crisp inline SVG icons
+- **Light / Dim (accent-tinted dark) / Dark mode** (`data-bs-theme="light|dim|dark"`) + **17 color accents** (`navy`, `mono`, `blue`, `sky`, `azure`, `ocean`, `royal`, `purple`, `amethyst`, `pink`, `burgundy`, `orange`, `bronze`, `gold`, `green`, `emerald`, `teal`).
+- **Native GlassUI Razor components (`GlassUI.Components`)** — use components directly without raw HTML/CSS wrapper markup:
+  - **Layout & Chrome**: `<GlassHead />`, `<GlassScripts />`, `<GlassAppBar>`, `<GlassNavMenu>`, `<GlassSidebar>`, `<GlassSettings />`, `<GlassCard>`, `<GlassStepper>`, `<GlassBreadcrumb>`, `<GlassTabs>`, `<GlassDivider>`, `<GlassPager>`, `<GlassMap>`, `<GlassIcon>`
+  - **Feedback & Overlays**: `<GlassNotice>`, `<GlassToast>`, `<GlassDialog>`, `<GlassDrawer>`, `<GlassConfirm>`, `<GlassTooltip>`, `<GlassBadge>`, `<GlassAvatar>`, `<GlassKpiCard>`, `<GlassProgress>`, `<GlassSkeleton>`, `<GlassEmptyState>`, `<GlassFaqItem>`, `<GlassAccordionItem>`
+  - **Data & Media**: `<GlassTable>`, `<GlassChart>` (`bar`, `line`, `donut`), `<GlassTimeline>`, `<GlassEventList>`, `<GlassTree>`, `<GlassCarousel>`, `<GlassLightbox>`
+  - **Actions**: `<GlassButton>` (`primary`, `outline`, `danger-line`, `danger-solid`, `wizard`, `skip`, `how`, `slot`)
+  - **Forms (SSR & `EditForm` validation)**: `<GlassField>`, `<GlassDateField>`, `<GlassTextField>`, `<GlassNumberField>`, `<GlassSelect>`, `<GlassTextArea>`, `<GlassPasswordField>`, `<GlassCheckbox>` (`Switch="true"` for `.glass-switch`), `<GlassValidationSummary>`, `<GlassSearchField>`, `<GlassAutocomplete>`, `<GlassSlider>`, `<GlassColorPicker>`, `<GlassPickList>`, `<GlassTiles>`, `<GlassSegments>`, `<GlassChips>`, `<GlassRating>`, `<GlassUpload>`, `<GlassFilePick>`
 - **Interactive Blazor SSR Showcase (`samples/GlassUI.Showcase`)**: run `dotnet run --project samples\GlassUI.Showcase` and open `http://localhost:5188`.
 
 ---

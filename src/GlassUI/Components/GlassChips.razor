@@ -1,0 +1,25 @@
+<div class="@("wiz-field " + Css)">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="wiz-label">@Label</span>
+    }
+    <div class="pf-chips">
+        @foreach (var item in Items)
+        {
+            <label class="pf-chip">
+                <input type="checkbox" name="@Name" value="@item.Value" class="visually-hidden" checked="@item.Checked" />
+                <GlassIcon Name="check" Size="14" />
+                <span>@item.Label</span>
+            </label>
+        }
+    </div>
+</div>
+
+@code {
+    public sealed record Item(string Value, string Label, bool Checked = false);
+
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
+    [Parameter] public string Css { get; set; } = "";
+}

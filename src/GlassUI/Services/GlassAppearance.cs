@@ -16,7 +16,7 @@ public sealed class GlassAppearance(
     IHttpContextAccessor httpContextAccessor,
     IOptions<GlassUIOptions> options)
 {
-    public static readonly string[] Themes = ["light", "dark"];
+    public static readonly string[] Themes = ["light", "dim", "dark"];
 
     public static readonly string[] Accents =
     [

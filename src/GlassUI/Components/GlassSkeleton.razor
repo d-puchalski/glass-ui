@@ -1,0 +1,26 @@
+@if (Variant == "circle")
+{
+    <div class="@("glass-skeleton is-circle " + Class)" style="@($"width: {Width}; height: {Height};")" aria-hidden="true"></div>
+}
+else if (Variant == "card")
+{
+    <div class="@("glass-skeleton is-card " + Class)" style="@($"width: {Width}; height: {Height};")" aria-hidden="true"></div>
+}
+else
+{
+    <div class="@("d-flex flex-column gap-2 " + Class)" aria-hidden="true">
+        @for (var i = 0; i < Lines; i++)
+        {
+            var w = i == Lines - 1 && Lines > 1 ? "68%" : Width;
+            <div class="glass-skeleton" style="@($"width: {w}; height: {Height};")"></div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Variant { get; set; } = "text";
+    [Parameter] public int Lines { get; set; } = 3;
+    [Parameter] public string Width { get; set; } = "100%";
+    [Parameter] public string Height { get; set; } = "1rem";
+    [Parameter] public string? Class { get; set; }
+}

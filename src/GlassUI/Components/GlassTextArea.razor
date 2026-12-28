@@ -1,0 +1,38 @@
+<div class="@("wiz-field " + Css)">
+    <label class="wiz-label" for="@FieldId">@Label@(Required ? " *" : "")</label>
+    <InputTextArea id="@FieldId"
+                   Value="@Value"
+                   ValueChanged="@ValueChanged"
+                   ValueExpression="@ValueExpression"
+                   rows="@Rows"
+                   placeholder="@Placeholder"
+                   required="@Required"
+                   class="wiz-input"
+                   @attributes="AdditionalAttributes" />
+    @if (ShowValidation && ValueExpression is not null)
+    {
+        <ValidationMessage For="@ValueExpression" />
+    }
+    @if (Hint is not null)
+    {
+        <span class="wiz-hint">@Hint</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<string?>>? ValueExpression { get; set; }
+    [Parameter] public int Rows { get; set; } = 3;
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool ShowValidation { get; set; } = true;
+    [Parameter] public string Css { get; set; } = "g-col-12";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string? _generatedId;
+    private string FieldId => Id ?? (_generatedId ??= $"glass-area-{Guid.NewGuid():N}");
+}

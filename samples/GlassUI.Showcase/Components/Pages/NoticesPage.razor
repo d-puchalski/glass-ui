@@ -16,17 +16,17 @@
         <GlassNotice Text="This is a dismissible SSR flash notice — click the X button in the top-right corner!" Kind="@(Kind ?? "success")" CloseLabel="Close" />
     }
 
-    <section class="pd-card d-flex flex-column gap-3">
+    <GlassCard Class="d-flex flex-column gap-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
             <h2 class="pd-title mb-0">All 4 Semantic Variants</h2>
-            <a href="/components/notices?msg=demo&kind=success" class="btn btn-sm btn-outline theme-primary">Show dismissible SSR flash</a>
+            <GlassButton Variant="outline" Size="sm" Href="/components/notices?msg=demo&kind=success">Show dismissible SSR flash</GlassButton>
         </div>
 
         <GlassNotice Text="Success: your request has been saved and queued for processing." Kind="success" Dismissible="false" />
         <GlassNotice Text="Info: you can update your contact details at any time." Kind="info" Dismissible="false" />
         <GlassNotice Text="Warning: scheduled deadline is less than 24 hours away." Kind="warning" Dismissible="false" />
         <GlassNotice Text="Error: the selected file exceeds the 10 MB upload limit." Kind="error" Dismissible="false" />
-    </section>
+    </GlassCard>
 
     <CodeSnippet Code="@SampleCode" />
 </div>

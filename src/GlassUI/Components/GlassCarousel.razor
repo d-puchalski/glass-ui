@@ -1,0 +1,15 @@
+<div class="@("glass-carousel " + Class)"
+     role="region"
+     aria-label="@AriaLabel"
+     data-autoplay="@(AutoPlay ? "true" : null)"
+     data-interval="@IntervalMs">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string AriaLabel { get; set; } = "Carousel";
+    [Parameter] public bool AutoPlay { get; set; } = true;
+    [Parameter] public int IntervalMs { get; set; } = 3500;
+    [Parameter] public string? Class { get; set; }
+}

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   GlassUI — Light / Dark Mode & 17 Accent Themes
-   Usage: <html data-bs-theme="light|dark" data-accent="navy|blue|green|...">
+   GlassUI — Light / Dim (Tinted Dark) / Dark Mode & 17 Accent Themes
+   Usage: <html data-bs-theme="light|dim|dark" data-accent="navy|blue|green|...">
    ========================================================================== */
 
 /* Dark theme surfaces */
@@ -15,6 +15,22 @@
   --mm-tint-base-2: 0%;
 }
 
+/* Dim (accent-tinted dark) theme — deep dark surfaces tinted by the active accent */
+:root[data-bs-theme="dim"] {
+  color-scheme: dark;
+  --bs-fg-body: color-mix(in oklch, var(--bs-white) 92%, var(--bs-primary-bg));
+  --bs-fg-1: color-mix(in oklch, var(--bs-white) 84%, var(--bs-primary-bg));
+  --bs-fg-2: color-mix(in oklch, var(--bs-white) 66%, var(--bs-primary-bg));
+  --bs-fg-3: color-mix(in oklch, var(--bs-white) 48%, var(--bs-primary-bg));
+  --bs-bg-body: color-mix(in oklch, var(--bs-primary-bg) 18%, #0a090c);
+  --bs-bg-1: color-mix(in oklch, var(--bs-primary-bg) 24%, #121015);
+  --bs-bg-2: color-mix(in oklch, var(--bs-primary-bg) 30%, #1b171e);
+  --bs-border-color: color-mix(in oklch, var(--bs-primary-bg) 22%, rgb(255 255 255 / 0.12));
+  --mm-surface: color-mix(in oklch, var(--bs-primary-bg) 24%, #131016);
+  --mm-surface-opacity: 78%;
+  --mm-card-border: color-mix(in oklch, var(--bs-primary-bg) 24%, rgb(255 255 255 / 0.12));
+}
+
 /* Accent-tinted canvas & cards */
 :root[data-accent]:not([data-accent="default"]) {
   --mm-tint: var(--bs-primary-bg);
@@ -26,6 +42,12 @@
 :root[data-bs-theme="dark"][data-accent]:not([data-accent="default"]) {
   --mm-tint-base-1: 3%;
   --mm-tint-base-2: 6%;
+}
+
+:root[data-bs-theme="dim"][data-accent]:not([data-accent="default"]) {
+  --mm-tint-base-1: 14%;
+  --mm-tint-base-2: 26%;
+  --mm-tint-card: 12%;
 }
 
 /* Monochrome accent (black in light, white in dark) */

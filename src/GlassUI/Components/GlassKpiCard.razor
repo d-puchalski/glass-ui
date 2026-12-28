@@ -1,0 +1,16 @@
+<div class="pd-card dash-kpi-card">
+    @if (Icon is not null)
+    {
+        <span class="dash-kpi-icon"><GlassIcon Name="@Icon" Size="18" /></span>
+    }
+    <div>
+        <div class="dash-kpi-label">@Label</div>
+        <div class="dash-kpi-value">@Value</div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    [Parameter] public string? Icon { get; set; }
+}

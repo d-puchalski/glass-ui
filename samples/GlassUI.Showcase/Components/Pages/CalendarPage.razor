@@ -1,13 +1,13 @@
 @page "/components/calendar"
 
-<PageTitle>Date Picker (InputDate) — GlassUI</PageTitle>
+<PageTitle>Date Picker (GlassDateField / GlassField) — GlassUI</PageTitle>
 
 <div class="d-flex flex-column gap-5">
     <div class="dash-stage-head">
         <div class="dash-stage-icon"><GlassIcon Name="calendar" Size="22" /></div>
         <div>
-            <h1 class="dash-stage-title mb-0">Date Picker Dropdown (native <code class="showcase-code">&lt;InputDate /&gt;</code>)</h1>
-            <p class="dash-stage-desc mb-0">Automatically attaches to native Blazor <code>&lt;InputDate class="wiz-input" /&gt;</code> and <code>&lt;GlassField Type="date" /&gt;</code>. Supports <code>DateOnly</code>, <code>min</code>/<code>max</code>, accents, and dark mode.</p>
+            <h1 class="dash-stage-title mb-0">Date Picker Dropdown</h1>
+            <p class="dash-stage-desc mb-0">Use <code class="showcase-code">&lt;GlassDateField /&gt;</code> with Blazor <code>EditForm</code> validation or <code class="showcase-code">&lt;GlassField Type="date" /&gt;</code> for plain SSR forms. Supports <code>DateOnly</code>, <code>Min</code>/<code>Max</code>, accents, and dark mode.</p>
         </div>
     </div>
 
@@ -19,37 +19,35 @@
     <EditForm Model="Model" FormName="demo-calendar" OnValidSubmit="HandleSubmit" Enhance class="wiz-form">
         <DataAnnotationsValidator />
 
-        <section class="pd-card d-flex flex-column gap-4">
-            <h2 class="pd-title mb-0">Click any date input to open the custom calendar dropdown</h2>
-
+        <GlassCard Title="Click any date input to open the custom calendar dropdown" Class="d-flex flex-column gap-4">
             <div class="grid gap-4">
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="cal-free">InputDate (any date)</label>
-                    <InputDate id="cal-free" @bind-Value="Model.FreeDate" class="wiz-input" />
-                    <span class="wiz-hint">Native Blazor <code>InputDate&lt;DateOnly?&gt;</code>.</span>
-                </div>
+                <GlassDateField id="cal-free"
+                                Label="Any date"
+                                @bind-Value="Model.FreeDate"
+                                Hint="Optional DateOnly? binding."
+                                Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="cal-min">InputDate (min = today) *</label>
-                    <InputDate id="cal-min" @bind-Value="Model.PickupDate" min="@TodayIso" class="wiz-input" />
-                    <ValidationMessage For="() => Model.PickupDate" />
-                    <span class="wiz-hint">Past dates are disabled.</span>
-                </div>
+                <GlassDateField id="cal-min"
+                                Label="Pickup date"
+                                @bind-Value="Model.PickupDate"
+                                Min="@TodayIso"
+                                Required="true"
+                                Hint="Past dates are disabled."
+                                Css="g-col-12 md:g-col-4" />
 
-                <div class="wiz-field g-col-12 md:g-col-4">
-                    <label class="wiz-label" for="cal-range">InputDate (14-day range)</label>
-                    <InputDate id="cal-range" @bind-Value="Model.RangeDate" min="@TodayIso" max="@Plus14Iso" class="wiz-input" />
-                    <span class="wiz-hint">Only the next 2 weeks are selectable.</span>
-                </div>
+                <GlassDateField id="cal-range"
+                                Label="14-day range"
+                                @bind-Value="Model.RangeDate"
+                                Min="@TodayIso"
+                                Max="@Plus14Iso"
+                                Hint="Only the next 2 weeks are selectable."
+                                Css="g-col-12 md:g-col-4" />
             </div>
 
             <div class="d-flex justify-content-end pt-2 border-top">
-                <button type="submit" class="btn btn-solid theme-primary">
-                    <GlassIcon Name="check" Size="16" />
-                    <span>Save dates (SSR)</span>
-                </button>
+                <GlassButton Type="submit" Icon="check">Save dates (SSR)</GlassButton>
             </div>
-        </section>
+        </GlassCard>
     </EditForm>
 
     <CodeSnippet Code="@SampleCode" />
@@ -82,16 +80,13 @@
     }
 
     private const string SampleCode = """
-        <!-- With native Blazor EditForm + InputDate -->
-        <div class="wiz-field">
-            <label class="wiz-label">Pickup date *</label>
-            <InputDate @bind-Value="Model.PickupDate"
-                       min="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")"
-                       class="wiz-input" />
-            <ValidationMessage For="() => Model.PickupDate" />
-        </div>
+        <!-- With Blazor EditForm + GlassDateField -->
+        <GlassDateField Label="Pickup date"
+                        @bind-Value="Model.PickupDate"
+                        Min="@TodayIso"
+                        Required="true" />
 
-        <!-- Or with GlassField -->
+        <!-- Or plain SSR with GlassField -->
         <GlassField Name="preferredDate" Type="date" Label="Preferred date" Min="@TodayIso" />
         """;
 }

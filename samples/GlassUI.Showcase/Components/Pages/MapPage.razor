@@ -1,0 +1,54 @@
+@page "/components/map"
+
+<PageTitle>Map (GlassMap) — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="mapPin" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Map (<code class="showcase-code">&lt;GlassMap /&gt;</code>)</h1>
+            <p class="dash-stage-desc mb-0">Zero-dependency SSR map component defaulting to <strong>OpenStreetMap</strong>, with directions link and optional click-to-load privacy gate.</p>
+        </div>
+    </div>
+
+    <GlassCard Title="OpenStreetMap (Direct)" Class="d-flex flex-column gap-4">
+        <GlassMap Address="Złota 44, Warszawa"
+                  Latitude="52.2305"
+                  Longitude="21.0029"
+                  Caption="Złota 44, 00-120 Warszawa (OpenStreetMap)"
+                  Height="22rem"
+                  DirectionsLabel="Open directions" />
+    </GlassCard>
+
+    <GlassCard Title="Click-to-Load Privacy Gate (SSR ?map=1)" Class="d-flex flex-column gap-4">
+        <GlassMap Address="Bahnhofstrasse 1, Zürich"
+                  Latitude="47.3673"
+                  Longitude="8.5396"
+                  RequireConsent="true"
+                  LoadLabel="Show map"
+                  LoadHint="Loads OpenStreetMap only after your click."
+                  Caption="Bahnhofstrasse 1, 8001 Zürich (OpenStreetMap)"
+                  Height="20rem"
+                  DirectionsLabel="Directions" />
+    </GlassCard>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <!-- OpenStreetMap embed (default provider) -->
+        <GlassMap Address="Złota 44, Warszawa"
+                  Latitude="52.2305"
+                  Longitude="21.0029"
+                  Caption="Złota 44, 00-120 Warszawa"
+                  Height="22rem" />
+
+        <!-- Click-to-load privacy gate -->
+        <GlassMap Address="Bahnhofstrasse 1, Zürich"
+                  Latitude="47.3673"
+                  Longitude="8.5396"
+                  RequireConsent="true"
+                  LoadLabel="Show map" />
+        """;
+}

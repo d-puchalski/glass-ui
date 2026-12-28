@@ -1,12 +1,12 @@
 @page "/components/picklist"
 
-<PageTitle>PickList Dropdown — GlassUI</PageTitle>
+<PageTitle>PickList & Select — GlassUI</PageTitle>
 
 <div class="d-flex flex-column gap-5">
     <div class="dash-stage-head">
         <div class="dash-stage-icon"><GlassIcon Name="chevronDown" Size="22" /></div>
         <div>
-            <h1 class="dash-stage-title mb-0">PickList (<code class="showcase-code">&lt;GlassPickList /&gt;</code> / <code class="showcase-code">&lt;GlassChoice /&gt;</code>)</h1>
+            <h1 class="dash-stage-title mb-0">PickList (<code class="showcase-code">&lt;GlassPickList /&gt;</code> / <code class="showcase-code">&lt;GlassSelect /&gt;</code>)</h1>
             <p class="dash-stage-desc mb-0">Native Razor dropdown built on <code>&lt;details class="pick"&gt;</code> and radio inputs. Works 100% in Blazor SSR and submits cleanly in standard HTTP forms.</p>
         </div>
     </div>
@@ -18,19 +18,15 @@
 
     <form method="get" action="/components/picklist" data-enhance class="wiz-form">
         <input type="hidden" name="submitted" value="true" />
-        <section class="pd-card d-flex flex-column gap-4" style="min-height: 19rem;">
-            <h2 class="pd-title mb-0">Interactive <code class="showcase-code">&lt;GlassChoice /&gt;</code> Components</h2>
-
+        <GlassCard Title="Interactive GlassSelect Components" Class="d-flex flex-column gap-4" Style="min-height: 19rem;">
             <div class="grid gap-4">
-                <GlassChoice Name="floor"
-                             Key="demo"
+                <GlassSelect Name="floor"
                              Label="Floor & access"
                              Items="@FloorItems"
                              Value="@Floor"
                              Css="g-col-12 md:g-col-6" />
 
-                <GlassChoice Name="priority"
-                             Key="demo"
+                <GlassSelect Name="priority"
                              Label="Delivery priority (with icons)"
                              Items="@PriorityItems"
                              Value="@Priority"
@@ -38,12 +34,9 @@
             </div>
 
             <div class="d-flex justify-content-end mt-auto pt-2 border-top">
-                <button type="submit" class="btn btn-solid theme-primary">
-                    <GlassIcon Name="check" Size="16" />
-                    <span>Submit selection (SSR)</span>
-                </button>
+                <GlassButton Type="submit" Icon="check">Submit selection (SSR)</GlassButton>
             </div>
-        </section>
+        </GlassCard>
     </form>
 
     <CodeSnippet Code="@SampleCode" />
@@ -54,7 +47,7 @@
     [SupplyParameterFromQuery] public string Priority { get; set; } = "standard";
     [SupplyParameterFromQuery] public bool Submitted { get; set; }
 
-    private static readonly GlassPickList.Item[] FloorItems =
+    private static readonly GlassSelect<string>.Option[] FloorItems =
     [
         new("ground", "Ground floor / direct access", Icon: "truck"),
         new("stairs", "1st–2nd floor (no elevator)", Icon: "layers"),
@@ -62,7 +55,7 @@
         new("basement", "Basement / garage", Icon: "package", Divider: true),
     ];
 
-    private static readonly GlassPickList.Item[] PriorityItems =
+    private static readonly GlassSelect<string>.Option[] PriorityItems =
     [
         new("standard", "Standard (within 3 days)", Icon: "clock"),
         new("urgent", "Urgent (24–48h)", Icon: "alert"),
@@ -70,19 +63,10 @@
     ];
 
     private const string SampleCode = """
-        <GlassChoice Name="floor"
-                     Key="lead"
+        <GlassSelect Name="floor"
                      Label="Floor & access"
                      Value="@SelectedFloor"
                      Items="@FloorItems"
                      Css="g-col-12 md:g-col-6" />
-
-        @code {
-            private static readonly GlassPickList.Item[] FloorItems =
-            [
-                new("ground", "Ground floor / direct access", Icon: "truck"),
-                new("basement", "Basement", Icon: "package", Divider: true),
-            ];
-        }
         """;
 }

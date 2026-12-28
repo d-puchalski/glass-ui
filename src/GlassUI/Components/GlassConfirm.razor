@@ -1,0 +1,24 @@
+<div id="@Id" popover class="@("acc-confirm" + (string.IsNullOrWhiteSpace(Class) ? "" : " " + Class))">
+    <div class="acc-confirm-body">
+        <span class="acc-confirm-icon"><GlassIcon Name="@Icon" Size="26" /></span>
+        <h3 class="h5 fw-bold mb-0">@Title</h3>
+        @if (!string.IsNullOrWhiteSpace(Warning))
+        {
+            <p class="acc-confirm-warn mb-0">@Warning</p>
+        }
+        <div class="acc-confirm-actions">
+            <GlassButton Variant="outline" PopoverTarget="@Id" PopoverTargetAction="hide">@CancelLabel</GlassButton>
+            <GlassButton Variant="danger-solid" PopoverTarget="@Id" PopoverTargetAction="hide">@ConfirmLabel</GlassButton>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Warning { get; set; }
+    [Parameter] public string Icon { get; set; } = "alert";
+    [Parameter] public string CancelLabel { get; set; } = "Cancel";
+    [Parameter] public string ConfirmLabel { get; set; } = "Delete";
+    [Parameter] public string? Class { get; set; }
+}
