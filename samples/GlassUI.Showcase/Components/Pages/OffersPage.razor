@@ -1,0 +1,116 @@
+@page "/components/offers"
+
+<PageTitle>Offers, Checkout & Pricing — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="dollar" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Offers, Checkout & Pricing</h1>
+            <p class="dash-stage-desc mb-0">Valuation highlight <code>.mp-ai-hero</code>, 3-column offer cards <code>.shop-firm</code>, checkout summary <code>.shop-checkout</code>, and pricing plans <code>.sub-plans</code>.</p>
+        </div>
+    </div>
+
+    <div class="mp-ai-hero d-flex flex-column gap-2">
+        <span class="mp-ai-hero-kicker">AI Price Estimate</span>
+        <div class="d-flex flex-wrap align-items-baseline gap-3">
+            <span class="mp-ai-hero-price">$140 – $190</span>
+            <span class="mp-ai-pill">~3.5 m³</span>
+            <span class="mp-ai-pill">Turnaround: 24h</span>
+        </div>
+    </div>
+
+    <section class="shop w-100">
+        <article class="pd-card shop-firm">
+            <div class="dash-avatar">ET</div>
+            <div class="shop-firm-main">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <strong>EcoTrans Logistics</strong>
+                    <span class="shop-pro">PRO</span>
+                </div>
+                <p class="shop-firm-text">Full pickup and disposal within 24h, complete compliance paperwork, and insured transport.</p>
+                <p class="shop-state is-free">● Available tomorrow from 08:00</p>
+                <div class="shop-slots">
+                    <button type="button" class="shop-slot">08:00</button>
+                    <button type="button" class="shop-slot">10:30</button>
+                    <button type="button" class="shop-slot">14:00</button>
+                </div>
+            </div>
+            <div class="shop-firm-side">
+                <div class="shop-price">$175</div>
+                <div class="shop-price-note">all-inclusive, no hidden fees</div>
+                <button type="button" class="btn btn-solid theme-primary mt-1">Select offer</button>
+            </div>
+        </article>
+
+        <div class="pd-card shop-checkout">
+            <h2 class="pd-title mb-0">Order Summary</h2>
+            <dl class="shop-lines mb-0">
+                <div><dt>Service</dt><dd>Pickup & Disposal — Downtown</dd></div>
+                <div><dt>Provider</dt><dd>EcoTrans Logistics</dd></div>
+                <div class="shop-total"><dt>Total due</dt><dd>$175.00</dd></div>
+            </dl>
+            <p class="shop-pay"><GlassIcon Name="shield" Size="18" /> Protected payment — funds are released only after pickup confirmation.</p>
+        </div>
+    </section>
+
+    <section class="sub-plans">
+        <article class="pd-card sub-plan-card">
+            <div class="sub-plan-name">Starter</div>
+            <div class="sub-price-box">
+                <div class="sub-price-row"><span class="sub-price">$0</span><span class="sub-price-unit">/ mo</span></div>
+            </div>
+            <ul class="sub-features list-unstyled mb-0">
+                <li><GlassIcon Name="check" Size="15" /><span>Up to 5 requests per month</span></li>
+                <li><GlassIcon Name="check" Size="15" /><span>Email notifications</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline theme-primary mt-auto">Choose</button>
+        </article>
+
+        <article class="pd-card sub-plan-card is-featured">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="sub-plan-name">Pro</div>
+                <span class="shop-pro">POPULAR</span>
+            </div>
+            <div class="sub-price-box">
+                <div class="sub-price-row"><span class="sub-price">$39</span><span class="sub-price-unit">/ mo</span></div>
+            </div>
+            <ul class="sub-features list-unstyled mb-0">
+                <li><GlassIcon Name="check" Size="15" /><span>Unlimited offers</span></li>
+                <li><GlassIcon Name="check" Size="15" /><span>SMS + WhatsApp alerts</span></li>
+                <li><GlassIcon Name="check" Size="15" /><span>Priority listing badge</span></li>
+            </ul>
+            <button type="button" class="btn btn-solid theme-primary mt-auto">Choose Pro</button>
+        </article>
+
+        <article class="pd-card sub-plan-card">
+            <div class="sub-plan-name">Enterprise</div>
+            <div class="sub-price-box">
+                <div class="sub-price-row"><span class="sub-price">$129</span><span class="sub-price-unit">/ mo</span></div>
+            </div>
+            <ul class="sub-features list-unstyled mb-0">
+                <li><GlassIcon Name="check" Size="15" /><span>Dedicated API + SSO</span></li>
+                <li><GlassIcon Name="check" Size="15" /><span>Onboarding specialist</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline theme-primary mt-auto">Contact sales</button>
+        </article>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <article class="pd-card shop-firm">
+            <div class="dash-avatar">ET</div>
+            <div class="shop-firm-main">
+                <strong>EcoTrans Logistics</strong>
+                <p class="shop-firm-text">Short offer description...</p>
+            </div>
+            <div class="shop-firm-side">
+                <div class="shop-price">$175</div>
+                <button class="btn btn-solid theme-primary">Select</button>
+            </div>
+        </article>
+        """;
+}

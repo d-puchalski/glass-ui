@@ -1,0 +1,94 @@
+@inject GlassAppearance Appearance
+
+<button type="button" class="btn btn-text settings-toggle" command="show-modal" commandfor="@DialogId" aria-label="@OpenLabel">
+    <GlassIcon Name="cog" Size="22" />
+</button>
+
+<dialog id="@DialogId" closedby="any" class="dialog sheet" aria-label="@Title">
+    <form method="get" data-enhance action="@ActionUrl" class="p-6 d-flex flex-column gap-6">
+        <input type="hidden" name="from" value="@From" />
+        <h2 class="h4 fw-bold d-flex align-items-center gap-2 mb-0">
+            <GlassIcon Name="cog" Size="22" />
+            <span>@Title</span>
+        </h2>
+
+        <div class="d-flex flex-column gap-4">
+            @if (Languages is { Count: > 0 })
+            {
+                <div class="wiz-field">
+                    <span class="form-label d-flex align-items-center gap-2 mb-0">
+                        <GlassIcon Name="globe" Size="16" />
+                        <span>@LanguageLabel</span>
+                    </span>
+                    <GlassPickList Id="@($"{DialogId}-lang")" Name="@LanguageParamName" Label="@LanguageLabel" Value="@CurrentLanguage" Items="@Languages" />
+                </div>
+            }
+
+            <div class="wiz-field">
+                <span class="form-label d-flex align-items-center gap-2 mb-0">
+                    <GlassIcon Name="sun" Size="16" />
+                    <span>@ThemeLabel</span>
+                </span>
+                <GlassPickList Id="@($"{DialogId}-theme")" Name="theme" Label="@ThemeLabel" Value="@Appearance.Theme" Items="@ThemeItems" />
+            </div>
+
+            <fieldset>
+                <legend class="form-label d-flex align-items-center gap-2">
+                    <GlassIcon Name="palette" Size="16" />
+                    <span>@AccentLabel</span>
+                </legend>
+                <div class="d-flex flex-wrap gap-3 mb-2">
+                    @foreach (var accent in GlassAppearance.Accents)
+                    {
+                        var label = GlassAppearance.AccentLabel(accent, LabelLanguage);
+                        <label class="@("accent-swatch accent-swatch-" + accent)" title="@label">
+                            <input type="radio" name="accent" value="@accent" class="visually-hidden"
+                                   checked="@(Appearance.Accent == accent)" aria-label="@label" />
+                            <GlassIcon Name="check" Size="16" Class="accent-check" />
+                        </label>
+                    }
+                </div>
+                <p class="text-sm fg-secondary mb-0">@GlassAppearance.AccentLabel(Appearance.Accent, LabelLanguage)</p>
+            </fieldset>
+
+            @ExtraContent
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-solid theme-primary rounded-pill px-6 py-3 d-inline-flex align-items-center gap-2">
+                <GlassIcon Name="check" Size="18" />
+                <span>@SaveLabel</span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+@code {
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    [Parameter] public string DialogId { get; set; } = "glass-settings-dialog";
+    [Parameter] public string? Action { get; set; }
+    [Parameter] public string Title { get; set; } = "Appearance";
+    [Parameter] public string OpenLabel { get; set; } = "Open appearance settings";
+    [Parameter] public string ThemeLabel { get; set; } = "Theme";
+    [Parameter] public string LightLabel { get; set; } = "Light";
+    [Parameter] public string DarkLabel { get; set; } = "Dark";
+    [Parameter] public string AccentLabel { get; set; } = "Accent";
+    [Parameter] public string SaveLabel { get; set; } = "Save";
+    [Parameter] public string LabelLanguage { get; set; } = "en";
+
+    [Parameter] public IReadOnlyList<GlassPickList.Item>? Languages { get; set; }
+    [Parameter] public string LanguageLabel { get; set; } = "Language";
+    [Parameter] public string LanguageParamName { get; set; } = "lang";
+    [Parameter] public string CurrentLanguage { get; set; } = "";
+    [Parameter] public RenderFragment? ExtraContent { get; set; }
+
+    private string ActionUrl => Action ?? Appearance.Options.SettingsEndpoint;
+    private string From => Http?.Request is { } r ? r.Path + r.QueryString : "/";
+
+    private GlassPickList.Item[] ThemeItems =>
+    [
+        new("light", LightLabel, Icon: "sun"),
+        new("dark", DarkLabel, Icon: "moon"),
+    ];
+}

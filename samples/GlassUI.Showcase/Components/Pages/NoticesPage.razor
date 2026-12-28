@@ -1,0 +1,42 @@
+@page "/components/notices"
+
+<PageTitle>Notices — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="info" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Notices (<code class="showcase-code">&lt;GlassNotice /&gt;</code>)</h1>
+            <p class="dash-stage-desc mb-0">Native Razor alert banner with optional SSR dismissal (strips <code>?msg=...</code> smoothly via <code>data-enhance</code>).</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Msg))
+    {
+        <GlassNotice Text="This is a dismissible SSR flash notice — click the X button in the top-right corner!" Kind="@(Kind ?? "success")" CloseLabel="Close" />
+    }
+
+    <section class="pd-card d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+            <h2 class="pd-title mb-0">All 4 Semantic Variants</h2>
+            <a href="/components/notices?msg=demo&kind=success" class="btn btn-sm btn-outline theme-primary">Show dismissible SSR flash</a>
+        </div>
+
+        <GlassNotice Text="Success: your request has been saved and queued for processing." Kind="success" Dismissible="false" />
+        <GlassNotice Text="Info: you can update your contact details at any time." Kind="info" Dismissible="false" />
+        <GlassNotice Text="Warning: scheduled deadline is less than 24 hours away." Kind="warning" Dismissible="false" />
+        <GlassNotice Text="Error: the selected file exceeds the 10 MB upload limit." Kind="error" Dismissible="false" />
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? Msg { get; set; }
+    [SupplyParameterFromQuery] public string? Kind { get; set; }
+
+    private const string SampleCode = """
+        <GlassNotice Text="Changes saved successfully." Kind="success" CloseLabel="Close" />
+        <GlassNotice Text="Database connection failed." Kind="error" Dismissible="false" />
+        """;
+}

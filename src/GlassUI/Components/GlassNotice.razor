@@ -1,0 +1,38 @@
+<div class="@("dash-cta notice notice-" + Kind + (Dismissible ? "" : " notice-plain"))" role="@(Kind == "error" ? "alert" : "status")">
+    <span class="notice-icon" aria-hidden="true"><GlassIcon Name="@IconName" Size="20" /></span>
+    <div class="min-w-0 me-auto fw-semibold">@Text</div>
+    @if (Dismissible && Http is not null)
+    {
+        <form method="get" action="@Http.Request.Path" data-enhance class="d-flex">
+            @foreach (var (key, value) in Kept())
+            {
+                <input type="hidden" name="@key" value="@value" />
+            }
+            <button type="submit" class="dash-cta-close" aria-label="@CloseLabel" title="@CloseLabel">
+                <GlassIcon Name="x" Size="16" />
+            </button>
+        </form>
+    }
+</div>
+
+@code {
+    private static readonly string[] DismissKeys = ["msg", "info", "warn", "error"];
+
+    [CascadingParameter] private HttpContext? Http { get; set; }
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Kind { get; set; } = "success";
+    [Parameter] public bool Dismissible { get; set; } = true;
+    [Parameter] public string CloseLabel { get; set; } = "Close";
+
+    private string IconName => Kind switch
+    {
+        "error" or "warning" => "alert",
+        "info" => "info",
+        _ => "checkCircle",
+    };
+
+    private IEnumerable<(string Key, string Value)> Kept() =>
+        Http!.Request.Query
+            .Where(q => !DismissKeys.Contains(q.Key))
+            .SelectMany(q => q.Value.Select(v => (q.Key, v ?? "")));
+}

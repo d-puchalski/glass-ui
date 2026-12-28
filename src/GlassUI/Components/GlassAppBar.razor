@@ -1,0 +1,16 @@
+<nav class="app-bar" aria-label="@AriaLabel">
+    <input type="checkbox" id="@ToggleId" class="app-bar-toggle" aria-label="@MenuLabel" />
+    <label for="@ToggleId" class="app-bar-burger" aria-label="@MenuLabel">
+        <GlassIcon Name="menu" Size="22" />
+    </label>
+    <div class="app-bar-card">
+        @ChildContent
+    </div>
+</nav>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string ToggleId { get; set; } = "app-bar-toggle";
+    [Parameter] public string AriaLabel { get; set; } = "Main navigation";
+    [Parameter] public string MenuLabel { get; set; } = "Menu";
+}

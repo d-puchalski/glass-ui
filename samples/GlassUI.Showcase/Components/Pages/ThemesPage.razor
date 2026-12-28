@@ -1,0 +1,77 @@
+@page "/components/themes"
+@inject GlassAppearance Appearance
+
+<PageTitle>Themes & 17 Accents — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="palette" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Themes & 17 Color Accents</h1>
+            <p class="dash-stage-desc mb-0">An SSR form submitting to <code>@Appearance.Options.SettingsEndpoint</code> persists theme and accent in HTTP cookies with zero custom JavaScript.</p>
+        </div>
+    </div>
+
+    <form method="get" action="@Appearance.Options.SettingsEndpoint" data-enhance class="pd-card d-flex flex-column gap-5">
+        <input type="hidden" name="from" value="/components/themes" />
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h2 class="pd-title mb-0">Color Mode (SSR)</h2>
+            <div class="pb-segments" style="min-width: 14rem;">
+                <label class="pb-segment">
+                    <input type="radio" name="theme" value="light" class="visually-hidden" checked="@(Appearance.Theme == "light")" />
+                    <span><GlassIcon Name="sun" Size="15" /> Light</span>
+                </label>
+                <label class="pb-segment">
+                    <input type="radio" name="theme" value="dark" class="visually-hidden" checked="@(Appearance.Theme == "dark")" />
+                    <span><GlassIcon Name="moon" Size="15" /> Dark</span>
+                </label>
+            </div>
+        </div>
+
+        <fieldset class="wiz-field">
+            <legend class="wiz-label">All 17 Color Accents</legend>
+            <div class="d-flex flex-wrap gap-3 pt-1">
+                @foreach (var accent in GlassAppearance.Accents)
+                {
+                    var label = GlassAppearance.AccentLabel(accent, "en");
+                    <div class="d-flex flex-column align-items-center gap-1" style="width: 4.5rem;">
+                        <label class="@("accent-swatch accent-swatch-" + accent)" title="@label">
+                            <input type="radio" name="accent" value="@accent" class="visually-hidden"
+                                   checked="@(Appearance.Accent == accent)" aria-label="@label" />
+                            <GlassIcon Name="check" Size="16" Class="accent-check" />
+                        </label>
+                        <span class="text-xs fg-2 text-center">@accent</span>
+                    </div>
+                }
+            </div>
+        </fieldset>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2 border-top">
+            <span class="text-sm fg-2">
+                Active: <code class="showcase-code">data-bs-theme="@Appearance.Theme" data-accent="@Appearance.Accent"</code>
+                (@GlassAppearance.AccentLabel(Appearance.Accent, "en"))
+            </span>
+            <button type="submit" class="btn btn-solid theme-primary">
+                <GlassIcon Name="check" Size="16" />
+                <span>Apply theme</span>
+            </button>
+        </div>
+    </form>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <!-- App.razor -->
+        @inject GlassAppearance Appearance
+        <html lang="en" data-bs-theme="@Appearance.Theme" data-accent="@Appearance.Accent">
+
+        <!-- MainLayout.razor -->
+        <div class="settings-corner">
+            <GlassSettings Title="Appearance" ThemeLabel="Theme" LightLabel="Light" DarkLabel="Dark"
+                           AccentLabel="Accent" SaveLabel="Save" LabelLanguage="en" />
+        </div>
+        """;
+}

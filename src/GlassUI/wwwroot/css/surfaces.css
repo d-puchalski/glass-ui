@@ -1,0 +1,435 @@
+/* ==========================================================================
+   GlassUI — Frosted Surfaces, Cards, Dialogs, Tables, Notices & Tooltips
+   ========================================================================== */
+
+/* Frosted glass surface */
+.sheet {
+  background: color-mix(
+    in oklch,
+    color-mix(in oklch, var(--mm-tint) var(--mm-tint-card), var(--mm-surface)) var(--mm-surface-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--mm-card-border);
+  border-radius: var(--mm-radius-card);
+  box-shadow:
+    var(--mm-shadow),
+    0 0 8px 0 color-mix(in srgb, var(--bs-bg-body) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bs-bg-body) 80%, transparent);
+  animation: sheet-in 0.5s var(--mm-ease) backwards;
+}
+
+.sheet[class*="rounded-"]:not(.rounded-pill):not(.rounded-circle) {
+  border-radius: var(--mm-radius-card) !important;
+}
+
+/* Modal dialog on frosted glass */
+.dialog.sheet {
+  --mm-surface-opacity: 82%;
+  border: 1px solid color-mix(in srgb, var(--bs-fg-body) 18%, transparent);
+  box-shadow: var(--mm-shadow-lift);
+}
+
+.dialog.sheet::backdrop {
+  background: color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Bootstrap sets display:flex on .dialog; hide closed dialogs */
+.dialog:not([open]) {
+  display: none;
+}
+
+/* Crisp translucent content card */
+.pd-card {
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: color-mix(in srgb, var(--bs-bg-body, #fff) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-fg-body) 8%, transparent);
+  box-shadow: 0 18px 40px -26px rgb(0 0 0 / 0.35);
+  transition: transform 0.25s var(--mm-ease), box-shadow 0.25s;
+}
+
+.pd-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.4);
+}
+
+.pd-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pd-title-plain {
+  font-size: 1.375rem;
+  margin-bottom: 1.1rem;
+}
+
+.pd-grid {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.pd-grid-cols {
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+
+.pd-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pd-fact-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.pd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--bs-fg-body) 7%, transparent);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.pd-chip:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--bs-fg-body) 12%, transparent);
+}
+
+.pd-chip-ok {
+  background: color-mix(in srgb, #22c55e 16%, transparent);
+  color: color-mix(in srgb, #15803d 85%, var(--bs-fg-body));
+}
+
+.pd-chip-off {
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+  color: color-mix(in srgb, #b91c1c 85%, var(--bs-fg-body));
+}
+
+.pd-chip-sub {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.pd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+/* Avatars */
+.pd-avatar {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--bs-bg-body, #fff);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bs-fg-body) 10%, transparent),
+    0 24px 48px -20px rgb(0 0 0 / 0.35);
+}
+
+.pd-avatar img,
+.pd-avatar-letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.pd-avatar-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.25rem;
+  font-weight: 700;
+  background: var(--bs-primary-bg);
+  color: var(--bs-primary-contrast, #fff);
+}
+
+.pd-dot {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 3px solid var(--bs-bg-body, #fff);
+}
+
+.pd-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  opacity: 0;
+  animation: pd-ping 2.4s ease-out 1.5s infinite;
+}
+
+@keyframes pd-ping {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Stat dividers */
+.stat-divider {
+  border-block-start: 1px solid var(--bs-border-color);
+}
+
+@container (width >= 768px) {
+  .stat-divider {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--bs-border-color);
+  }
+}
+
+/* Tables on frosted cards */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: color-mix(in srgb, var(--bs-fg-body) 18%, transparent);
+  --bs-table-cell-padding-y: 0.5rem;
+  --bs-table-cell-padding-x: 0.625rem;
+  --bs-table-cell-vertical-align: middle;
+  font-size: 0.875rem;
+}
+
+.table > thead > tr > th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--bs-fg-body) 70%, transparent);
+}
+
+.table > tbody > tr[tabindex] {
+  cursor: pointer;
+}
+
+/* Notices / Banners */
+.dash-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--bs-primary-bg-subtle, color-mix(in srgb, var(--bs-primary-bg) 12%, transparent));
+  animation: dash-cta-in 0.5s var(--mm-ease) both;
+}
+
+@keyframes dash-cta-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dash-cta .btn {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dash-cta .btn:hover {
+  transform: translateY(-2px);
+}
+
+.dash-cta-close {
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  top: -0.65rem;
+  right: -0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  color: inherit;
+  background: var(--bs-bg-body, #fff);
+  border: 1px solid color-mix(in srgb, var(--bs-fg-body) 14%, transparent);
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dash-cta-close:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 18px -6px rgb(0 0 0 / 0.45);
+}
+
+.notice {
+  margin-bottom: 1.5rem;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.notice > .min-w-0 {
+  flex: 1 1 0;
+}
+
+.notice-plain {
+  margin-bottom: 0;
+}
+
+.notice-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.notice-success {
+  background: color-mix(in srgb, var(--bs-success, #198754) 13%, transparent);
+  color: color-mix(in srgb, var(--bs-success, #198754) 80%, var(--bs-fg-body));
+}
+
+.notice-info {
+  background: var(--bs-primary-bg-subtle, color-mix(in srgb, var(--bs-primary-bg) 12%, transparent));
+}
+
+.notice-warning {
+  background: color-mix(in srgb, var(--bs-warning, #f59e0b) 18%, transparent);
+  color: color-mix(in srgb, var(--bs-warning, #f59e0b) 45%, var(--bs-fg-body));
+}
+
+.notice-error {
+  background: color-mix(in srgb, var(--bs-danger, #dc2626) 12%, transparent);
+  color: var(--bs-danger, #dc2626);
+}
+
+/* Native confirmation popover */
+.acc-confirm {
+  border: 0;
+  border-radius: 1.5rem;
+  padding: 2rem 1.75rem 1.5rem;
+  width: min(28rem, calc(100vw - 2rem));
+  background: var(--bs-body-bg, var(--bs-bg-body, #fff));
+  color: inherit;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.acc-confirm::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.acc-confirm[popover]:popover-open {
+  animation: acc-confirm-in 0.25s var(--mm-ease);
+}
+
+@keyframes acc-confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+.acc-confirm-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.acc-confirm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  color: var(--bs-danger, #dc2626);
+  background: color-mix(in srgb, var(--bs-danger, #dc2626) 12%, transparent);
+}
+
+.acc-confirm-warn {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--bs-danger, #dc2626);
+}
+
+.acc-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.acc-confirm-actions .btn {
+  flex: 1 1 8rem;
+}
+
+/* Hover tips (from hover-tip.css) */
+.tip-trigger {
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.tip-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tip-bubble {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 16px));
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: var(--mm-shadow-lift);
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.tip-bubble > span + span,
+.tip-bubble > strong + span {
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-cta,
+  .pd-dot::after,
+  .acc-confirm[popover]:popover-open {
+    animation: none;
+  }
+  .pd-chip,
+  .pd-card {
+    transition: none;
+  }
+}

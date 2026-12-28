@@ -1,0 +1,66 @@
+@page "/"
+
+<PageTitle>GlassUI — Blazor SSR Component Catalog</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">GlassUI — Blazor SSR Components</h1>
+            <p class="dash-stage-desc mb-0">Every component has its own dedicated Blazor SSR page rendered with native <code>GlassUI</code> components and Blazor <code>EditForm</code> / <code>InputDate</code> / <code>InputText</code>.</p>
+        </div>
+    </div>
+
+    <div class="catalog-grid">
+        @foreach (var card in Cards)
+        {
+            <a class="pd-card catalog-card" href="@card.Href">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="dash-kpi-icon" style="width: 2rem; height: 2rem;"><GlassIcon Name="@card.Icon" Size="16" /></span>
+                    <strong>@card.Title</strong>
+                </div>
+                <span class="text-sm fg-2">@card.Desc</span>
+            </a>
+        }
+    </div>
+
+    <CodeSnippet Title="Quick start in a new Blazor SSR project" Code="@QuickStartCode" />
+</div>
+
+@code {
+    private sealed record CatalogCard(string Href, string Icon, string Title, string Desc);
+
+    private static readonly CatalogCard[] Cards =
+    [
+        new("/components/themes", "palette", "Themes & 17 Accents", "Light/dark mode, GlassSettings modal, and SSR cookies."),
+        new("/components/app-bar", "menu", "AppBar & Navigation", "GlassAppBar, frosted pill navbar, and mode switcher."),
+        new("/components/surfaces", "package", "Cards, Glass & Chips", ".sheet, .pd-card, avatars, chips, and fact grids."),
+        new("/components/buttons", "sparkles", "Buttons", "Primary, soft-surface outline, danger-line, and danger-solid."),
+        new("/components/notices", "info", "Notices", "GlassNotice in 4 variants with SSR dismissible flash."),
+        new("/components/dialogs", "externalLink", "Dialogs & Tooltips", "Native <dialog class=\"dialog sheet\"> and confirmation popover."),
+        new("/components/fields", "checkCircle", "EditForm & Validation", "Native Blazor EditForm, InputText, InputCheckbox, and DataAnnotationsValidator."),
+        new("/components/picklist", "chevronDown", "PickList Dropdown", "GlassPickList and GlassChoice working natively in SSR forms."),
+        new("/components/calendar", "calendar", "Date Picker (InputDate)", "Native Blazor InputDate + GlassField Type=\"date\" with custom .bdo-cal popover."),
+        new("/components/choices", "layers", "Tiles, Segments & Fold", "wiz-kinds, pb-segments, pf-chips, ofr-list, and rv-stars."),
+        new("/components/upload", "camera", "File Upload", ".mp-upload-zone with drag & drop highlight and .file-pick."),
+        new("/components/stepper", "arrowRight", "Stepper", "GlassStepper driven via SSR query parameters."),
+        new("/components/offers", "dollar", "Offers & Pricing", ".mp-ai-hero, .shop-firm, .shop-checkout, and .sub-plans."),
+        new("/components/dashboard", "users", "Dashboard & Table", "KPI cards, frosted table, status pills, pager, chat, and FAQ."),
+        new("/components/icons", "sparkles", "SVG Icons (GlassIcon)", "All 36 icons rendered via GlassIcon with SSR search."),
+    ];
+
+    private const string QuickStartCode = """
+        <!-- 1. In your .csproj -->
+        <ProjectReference Include="C:\git\glass-ui\src\GlassUI\GlassUI.csproj" />
+
+        // 2. In Program.cs
+        builder.Services.AddGlassUI();
+        app.MapGlassUI();
+
+        <!-- 3. In App.razor -->
+        @inject GlassAppearance Appearance
+        <html lang="en" data-bs-theme="@Appearance.Theme" data-accent="@Appearance.Accent">
+        <head><GlassHead /></head>
+        <body><Routes /><GlassScripts /></body>
+        """;
+}

@@ -1,0 +1,75 @@
+@page "/components/dialogs"
+
+<PageTitle>Dialogs & Tooltips — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="externalLink" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Dialogs & Tooltips</h1>
+            <p class="dash-stage-desc mb-0">Native <code>&lt;dialog class="dialog sheet"&gt;</code> with blurred backdrop, confirmation popover <code>.acc-confirm</code>, and <code>.tip-bubble</code>.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <h2 class="pd-title mb-0">Interactive Examples</h2>
+        <div class="d-flex flex-wrap gap-3">
+            <button type="button" class="btn btn-solid theme-primary" command="show-modal" commandfor="example-modal">
+                Open .dialog.sheet modal
+            </button>
+            <button type="button" class="btn btn-danger-line" popovertarget="example-confirm">
+                Open delete confirmation
+            </button>
+        </div>
+
+        <div class="pt-2">
+            <p class="text-sm fg-2 mb-2">Tooltip bubble (<code class="showcase-code">.tip-bubble</code>):</p>
+            <div class="tip-bubble sheet" style="position: static; pointer-events: auto;">
+                <strong>Contextual Hint</strong>
+                <span class="d-block text-sm fg-2">Tooltip bubbles reuse the same <code>--mm-shadow-lift</code> elevation token as cards.</span>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="example-modal" closedby="any" class="dialog sheet" style="max-width: 28rem; width: 92vw;">
+        <form method="dialog" class="p-6 d-flex flex-column gap-4">
+            <h3 class="h4 fw-bold mb-0">Frosted Glass Modal</h3>
+            <p class="fg-2 mb-0">Click outside the dialog, press Escape, or click Close.</p>
+            <div class="d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-solid theme-primary">Close</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="example-confirm" popover class="acc-confirm">
+        <div class="acc-confirm-body">
+            <span class="acc-confirm-icon"><GlassIcon Name="alert" Size="26" /></span>
+            <h3 class="h5 fw-bold mb-0">Delete this record?</h3>
+            <p class="acc-confirm-warn mb-0">This action cannot be undone.</p>
+            <div class="acc-confirm-actions">
+                <button type="button" class="btn btn-outline theme-primary" popovertarget="example-confirm" popovertargetaction="hide">Cancel</button>
+                <button type="button" class="btn btn-danger-solid" popovertarget="example-confirm" popovertargetaction="hide">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <button type="button" class="btn btn-solid theme-primary" command="show-modal" commandfor="my-modal">
+            Open dialog
+        </button>
+
+        <dialog id="my-modal" closedby="any" class="dialog sheet">
+            <form method="dialog" class="p-6 d-flex flex-column gap-4">
+                <h3 class="h4 fw-bold mb-0">Dialog title</h3>
+                <p class="fg-2 mb-0">Dialog content goes here.</p>
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-solid theme-primary">Close</button>
+                </div>
+            </form>
+        </dialog>
+        """;
+}

@@ -1,0 +1,80 @@
+pre.code-box {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--bs-fg-body) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  min-height: 1.9rem !important;
+  padding: 0.2rem 0.7rem !important;
+  font-size: 0.75rem !important;
+}
+
+.showcase-code {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.45rem;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--bs-fg-body) 8%, transparent);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.9rem;
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.catalog-card:hover {
+  color: inherit;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
+  background: color-mix(in srgb, var(--bs-bg-body) 80%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.icon-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--bs-primary-bg);
+  background: color-mix(in srgb, var(--bs-primary-bg) 8%, var(--bs-bg-body));
+  color: inherit;
+}
+
+.icon-tile span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.75;
+}

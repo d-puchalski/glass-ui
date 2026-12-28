@@ -1,0 +1,120 @@
+@inherits LayoutComponentBase
+
+<div class="app-canvas d-flex flex-column min-vh-100">
+    <header class="app-header container">
+        <a href="/" class="glass-brand" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em;">
+            <span>GlassUI<span style="color: var(--bs-primary-bg)">.</span></span>
+        </a>
+    </header>
+
+    <div class="app-bar-sticky sticky-top z-3">
+        <div class="container">
+            <GlassAppBar AriaLabel="GlassUI navigation" MenuLabel="Menu">
+                <a href="/" class="btn btn-solid theme-primary rounded-pill px-4 text-nowrap order-1">Components</a>
+                <div class="app-bar-links d-flex flex-row flex-wrap align-items-center gap-1 order-3 lg:order-2">
+                    <a href="/components/themes" class="@TopLinkClass("/components/themes")">Themes</a>
+                    <a href="/components/fields" class="@TopLinkClass("/components/fields")">EditForm</a>
+                    <a href="/components/calendar" class="@TopLinkClass("/components/calendar")">Calendar</a>
+                    <a href="/components/picklist" class="@TopLinkClass("/components/picklist")">PickList</a>
+                    <a href="/components/icons" class="@TopLinkClass("/components/icons")">Icons</a>
+                </div>
+            </GlassAppBar>
+        </div>
+        <div class="settings-corner">
+            <GlassSettings Title="Appearance"
+                           OpenLabel="Open appearance settings"
+                           ThemeLabel="Theme"
+                           LightLabel="Light"
+                           DarkLabel="Dark"
+                           AccentLabel="Accent"
+                           SaveLabel="Save"
+                           LabelLanguage="en" />
+        </div>
+    </div>
+
+    <main class="container flex-grow-1 py-6 md:py-8">
+        <div class="dash-workspace">
+            <aside class="dash-sidebar-col">
+                <nav class="dash-sidebar" aria-label="Component catalog">
+                    @foreach (var group in Groups)
+                    {
+                        <div class="dash-nav-group">
+                            <div class="dash-nav-title">@group.Title</div>
+                            <div class="dash-nav-list">
+                                @foreach (var item in group.Items)
+                                {
+                                    <a href="@item.Href" class="@SideLinkClass(item.Href)">
+                                        <span class="dash-nav-icon"><GlassIcon Name="@item.Icon" Size="15" /></span>
+                                        <span class="dash-nav-label">@item.Label</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </nav>
+            </aside>
+
+            <div class="dash-stage">
+                @Body
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-top py-6">
+        <div class="container text-center text-xs fg-3">
+            GlassUI — Blazor SSR Component Library (.NET 10)
+        </div>
+    </footer>
+</div>
+
+@code {
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    private sealed record NavItem(string Href, string Label, string Icon);
+    private sealed record NavGroup(string Title, NavItem[] Items);
+
+    private static readonly NavGroup[] Groups =
+    [
+        new("Getting Started",
+        [
+            new("/", "Overview", "layers"),
+            new("/components/themes", "Themes & Accents", "palette"),
+        ]),
+        new("Layout & Surfaces",
+        [
+            new("/components/app-bar", "AppBar & Nav", "menu"),
+            new("/components/surfaces", "Cards & Chips", "package"),
+            new("/components/buttons", "Buttons", "sparkles"),
+            new("/components/notices", "Notices", "info"),
+            new("/components/dialogs", "Dialogs & Tooltips", "externalLink"),
+        ]),
+        new("Blazor SSR Forms",
+        [
+            new("/components/fields", "EditForm & Validation", "checkCircle"),
+            new("/components/picklist", "PickList Dropdown", "chevronDown"),
+            new("/components/calendar", "Date Picker", "calendar"),
+            new("/components/choices", "Tiles, Segments & Fold", "layers"),
+            new("/components/upload", "File Upload", "camera"),
+        ]),
+        new("App Patterns",
+        [
+            new("/components/stepper", "Stepper", "arrowRight"),
+            new("/components/offers", "Offers & Pricing", "dollar"),
+            new("/components/dashboard", "Dashboard & Table", "users"),
+            new("/components/icons", "SVG Icons", "sparkles"),
+        ]),
+    ];
+
+    private string CurrentPath => Http?.Request.Path.Value ?? "/";
+
+    private bool IsActive(string href) =>
+        href == "/"
+            ? CurrentPath == "/"
+            : CurrentPath.Equals(href, StringComparison.OrdinalIgnoreCase);
+
+    private string TopLinkClass(string href) =>
+        IsActive(href) ? "app-nav-link active" : "app-nav-link";
+
+    private string SideLinkClass(string href) =>
+        IsActive(href) ? "dash-nav-link is-current" : "dash-nav-link";
+}

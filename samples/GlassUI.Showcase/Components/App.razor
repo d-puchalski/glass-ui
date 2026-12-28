@@ -1,0 +1,29 @@
+@inject GlassAppearance Appearance
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="@Appearance.Theme" data-accent="@Appearance.Accent">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <GlassHead />
+    <link rel="stylesheet" href="showcase.css" />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <GlassScripts />
+    <script>
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest && e.target.closest("[data-copy-code]");
+            if (!btn) return;
+            var box = btn.parentElement && btn.parentElement.querySelector("pre.code-box");
+            if (!box) return;
+            if (navigator.clipboard) navigator.clipboard.writeText(box.textContent);
+            var orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = orig; }, 1400);
+        });
+    </script>
+</body>
+</html>

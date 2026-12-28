@@ -1,0 +1,50 @@
+@page "/components/stepper"
+
+<PageTitle>Stepper — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="arrowRight" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Stepper (<code class="showcase-code">&lt;GlassStepper /&gt;</code>)</h1>
+            <p class="dash-stage-desc mb-0">Native <code>&lt;GlassStepper /&gt;</code> component driven by <code>ActiveStep</code> in Blazor SSR.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column align-items-center gap-4">
+        <GlassStepper Steps="@StepLabels" ActiveStep="@CurrentStep" AriaLabel="Wizard steps" />
+
+        <div class="d-flex gap-2">
+            @if (CurrentStep > 1)
+            {
+                <a href="@($"/components/stepper?step={CurrentStep - 1}")" class="btn btn-outline theme-primary">
+                    <GlassIcon Name="arrowLeft" Size="16" />
+                    <span>Previous step</span>
+                </a>
+            }
+            @if (CurrentStep < StepLabels.Length)
+            {
+                <a href="@($"/components/stepper?step={CurrentStep + 1}")" class="btn btn-solid theme-primary">
+                    <span>Next step</span>
+                    <GlassIcon Name="arrowRight" Size="16" />
+                </a>
+            }
+        </div>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public int Step { get; set; } = 2;
+
+    private static readonly string[] StepLabels = ["Photos & Details", "Estimate & Budget", "Confirmation"];
+
+    private int CurrentStep => Math.Clamp(Step == 0 ? 2 : Step, 1, StepLabels.Length);
+
+    private const string SampleCode = """
+        <GlassStepper Steps='@(["Photos & Details", "Estimate & Budget", "Confirmation"])'
+                      ActiveStep="2"
+                      AriaLabel="Wizard steps" />
+        """;
+}

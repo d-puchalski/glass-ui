@@ -1,0 +1,15 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(ShowcaseLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(ShowcaseLayout)">
+            <div class="pd-card dash-empty-card">
+                <span class="dash-empty-icon"><GlassIcon Name="search" Size="24" /></span>
+                <h1 class="h4 fw-bold mb-2">Page not found</h1>
+                <a href="/" class="btn btn-solid theme-primary mt-2">Back to overview</a>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

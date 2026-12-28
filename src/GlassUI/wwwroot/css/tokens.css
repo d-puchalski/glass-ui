@@ -1,0 +1,140 @@
+/* ==========================================================================
+   GlassUI — Design Tokens & Base Typography
+   Built on Bootstrap 6 OKLCH tokens (light & dark themes work automatically).
+   ========================================================================== */
+
+:root {
+  --bs-body-font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Surface tint: neutral grey by default; accents shift it subtly */
+  --mm-tint: var(--bs-fg-body);
+  --mm-tint-base-1: 8%;
+  --mm-tint-base-2: 12%;
+  --mm-tint-card: 0%;
+
+  /* Frosted surface & borders */
+  --mm-surface: var(--bs-bg-body);
+  --mm-surface-opacity: 55%;
+  --mm-card-border: color-mix(in srgb, var(--bs-bg-body) 90%, transparent);
+
+  /* Radii & motion */
+  --mm-radius-card: 1.75rem;
+  --mm-radius-control: 0.875rem;
+  --mm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Elevation shadows */
+  --mm-shadow-sm: 0 1px 2px color-mix(in srgb, var(--bs-shadow-color) 6%, transparent);
+  --mm-shadow:
+    0 1px 2px color-mix(in srgb, var(--bs-shadow-color) 4%, transparent),
+    0 12px 32px -12px color-mix(in srgb, var(--bs-shadow-color) 14%, transparent);
+  --mm-shadow-lift:
+    0 2px 4px color-mix(in srgb, var(--bs-shadow-color) 4%, transparent),
+    0 24px 48px -16px color-mix(in srgb, var(--bs-shadow-color) 22%, transparent);
+}
+
+html {
+  scroll-padding-block: 5rem 6.5rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Lighter weights overall: one step down from Bootstrap's bold/semibold utilities */
+.fw-bold,
+.fw-bolder {
+  font-weight: 600;
+}
+
+.fw-semibold {
+  font-weight: 500;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+/* Shared entrance keyframes */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes wiz-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) scale(0.96);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes wiz-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wiz-glow-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wiz-drift {
+  to {
+    transform: translate(6%, 8%) scale(1.12);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Progress ring helper */
+.ring-value {
+  transition: stroke-dasharray 0.5s var(--mm-ease);
+}
+
+/* Print helper */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet:hover,
+  .btn-solid:hover:not(:disabled),
+  .ring-value {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

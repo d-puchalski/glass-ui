@@ -1,0 +1,16 @@
+@if (IncludeBootstrap)
+{
+    <link rel="stylesheet" href="_content/GlassUI/css/glass-ui.bundle.css" />
+}
+else
+{
+    <link rel="stylesheet" href="_content/GlassUI/css/glass-ui.css" />
+}
+
+@code {
+    /// <summary>
+    /// When true (default), loads the single bundled stylesheet containing Bootstrap 6 + all GlassUI modules.
+    /// Set to false if your app already includes Bootstrap 6 separately.
+    /// </summary>
+    [Parameter] public bool IncludeBootstrap { get; set; } = true;
+}

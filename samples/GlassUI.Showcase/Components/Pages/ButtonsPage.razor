@@ -1,0 +1,53 @@
+@page "/components/buttons"
+
+<PageTitle>Buttons — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Buttons</h1>
+            <p class="dash-stage-desc mb-0">Unified height (<code>2.5rem</code>), font weight, and border radius (<code>0.85rem</code>) matched to form controls.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <h2 class="pd-title mb-0">Primary, Outline & Destructive Variants</h2>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn btn-solid theme-primary">Primary button</button>
+            <button type="button" class="btn btn-outline theme-primary">Soft Surface Outline</button>
+            <button type="button" class="btn btn-sm btn-solid theme-primary">Compact primary</button>
+            <button type="button" class="btn btn-danger-line">Delete item</button>
+            <button type="button" class="btn btn-danger-solid">Delete permanently</button>
+            <button type="button" class="btn btn-solid theme-primary" disabled>Disabled</button>
+        </div>
+
+        <h3 class="h6 fw-bold mb-0 mt-2">Wizard Actions</h3>
+        <div class="d-flex flex-wrap align-items-center gap-4">
+            <button type="button" class="wiz-send">
+                <span>Send</span>
+                <GlassIcon Name="arrowRight" Size="16" Class="ms-1" />
+            </button>
+            <a href="/components/buttons" class="wiz-skip" style="margin-top: 0;">
+                <span>Skip this step</span>
+                <GlassIcon Name="arrowRight" Size="14" />
+            </a>
+            <button type="button" class="wiz-how">
+                <span class="wiz-how-mark">?</span>
+                <span>How it works?</span>
+            </button>
+        </div>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <button type="submit" class="btn btn-solid theme-primary">Save changes</button>
+        <button type="button" class="btn btn-outline theme-primary">Cancel</button>
+        <button type="button" class="btn btn-danger-line">Delete</button>
+        <button type="button" class="btn btn-danger-solid">Delete permanently</button>
+        <button type="submit" class="wiz-send">Continue</button>
+        """;
+}

@@ -1,0 +1,72 @@
+@page "/components/surfaces"
+
+<PageTitle>Cards, Glass & Chips — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="package" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Cards, Glass & Chips</h1>
+            <p class="dash-stage-desc mb-0">Frosted surfaces <code>.sheet</code>, translucent cards <code>.pd-card</code>, avatars <code>.pd-avatar</code>, chips <code>.pd-chip</code>, and fact grids <code>.od-facts</code>.</p>
+        </div>
+    </div>
+
+    <div class="grid gap-4">
+        <section class="sheet p-6 g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <h2 class="pd-title mb-0">Frosted <code class="showcase-code">.sheet</code></h2>
+            <p class="fg-2 mb-0">Translucent frosted glass (<code>backdrop-filter: blur(32px)</code>), luminous border, and layered soft shadow. Adapts automatically to dark mode.</p>
+        </section>
+
+        <section class="pd-card g-col-12 md:g-col-6 d-flex flex-column gap-3">
+            <h2 class="pd-title mb-0">Content <code class="showcase-code">.pd-card</code></h2>
+            <p class="fg-2 mb-0">Higher-opacity content surface with subtle hover elevation. Primary container for forms, lists, and settings sections.</p>
+        </section>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <h2 class="pd-title mb-0">Avatar, Chips & Fact Grid</h2>
+        <div class="d-flex flex-wrap align-items-center gap-5">
+            <div class="pd-avatar" style="width: 84px; height: 84px;">
+                <div class="pd-avatar-letter" style="font-size: 2rem;">AK</div>
+                <span class="pd-dot" title="Online"></span>
+            </div>
+            <div class="pd-chips mt-0">
+                <span class="pd-chip">Default chip</span>
+                <span class="pd-chip pd-chip-ok"><GlassIcon Name="check" Size="14" /> Verified</span>
+                <span class="pd-chip pd-chip-off">Inactive</span>
+                <span class="pd-chip pd-chip-sub">Compact</span>
+            </div>
+        </div>
+
+        <dl class="od-facts mb-0">
+            <div class="od-fact">
+                <span class="od-fact-icon"><GlassIcon Name="mapPin" Size="18" /></span>
+                <div><dt>Location</dt><dd>Warsaw, Mokotów</dd></div>
+            </div>
+            <div class="od-fact">
+                <span class="od-fact-icon"><GlassIcon Name="clock" Size="18" /></span>
+                <div><dt>Response time</dt><dd>Under 15 minutes</dd></div>
+            </div>
+            <div class="od-fact">
+                <span class="od-fact-icon"><GlassIcon Name="shield" Size="18" /></span>
+                <div><dt>Status</dt><dd>Active insurance</dd></div>
+            </div>
+        </dl>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <div class="sheet p-6">...</div>
+
+        <section class="pd-card d-flex flex-column gap-4">
+            <h2 class="pd-title mb-0">Section Title</h2>
+            <div class="pd-chips">
+                <span class="pd-chip pd-chip-ok"><GlassIcon Name="check" Size="14" /> Verified</span>
+                <span class="pd-chip pd-chip-off">Inactive</span>
+            </div>
+        </section>
+        """;
+}

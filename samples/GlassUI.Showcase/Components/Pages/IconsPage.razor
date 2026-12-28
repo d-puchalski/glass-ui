@@ -1,0 +1,62 @@
+@page "/components/icons"
+
+<PageTitle>SVG Icons (GlassIcon) — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="sparkles" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">SVG Icons (<code class="showcase-code">&lt;GlassIcon /&gt;</code>)</h1>
+            <p class="dash-stage-desc mb-0">All @AllIcons.Length icons rendered directly with <code>&lt;GlassIcon /&gt;</code>. Filtering runs natively in Blazor SSR.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <form method="get" action="/components/icons" data-enhance class="d-flex flex-wrap align-items-center gap-2">
+            <input type="search" name="q" value="@Q" class="wiz-input" style="max-width: 18rem;" placeholder="Search icon (e.g. calendar, check)..." />
+            <button type="submit" class="btn btn-solid theme-primary">
+                <GlassIcon Name="search" Size="16" />
+                <span>Search</span>
+            </button>
+            @if (!string.IsNullOrWhiteSpace(Q))
+            {
+                <a href="/components/icons" class="btn btn-outline theme-primary">Clear</a>
+            }
+        </form>
+
+        <div class="icon-grid">
+            @foreach (var name in FilteredIcons)
+            {
+                <div class="icon-tile" title="@($"<GlassIcon Name=\"{name}\" Size=\"20\" />")">
+                    <GlassIcon Name="@name" Size="24" />
+                    <span>@name</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? Q { get; set; }
+
+    private static readonly string[] AllIcons =
+    [
+        "arrowRight", "arrowLeft", "check", "checkCircle", "alert", "info", "x", "cog",
+        "sun", "moon", "palette", "truck", "mapPin", "menu", "phone", "message",
+        "chevronDown", "globe", "clock", "camera", "shield", "package", "logout", "lock",
+        "send", "refresh", "externalLink", "search", "mail", "dollar", "users", "layers",
+        "calendar", "eye", "eyeOff", "upload", "sparkles",
+    ];
+
+    private IEnumerable<string> FilteredIcons =>
+        string.IsNullOrWhiteSpace(Q)
+            ? AllIcons
+            : AllIcons.Where(n => n.Contains(Q.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private const string SampleCode = """
+        <GlassIcon Name="calendar" Size="20" />
+        <GlassIcon Name="checkCircle" Size="18" Class="me-1" />
+        """;
+}

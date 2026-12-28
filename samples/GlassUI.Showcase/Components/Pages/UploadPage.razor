@@ -1,0 +1,52 @@
+@page "/components/upload"
+
+<PageTitle>File Upload — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="camera" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">File Upload (Dropzone)</h1>
+            <p class="dash-stage-desc mb-0">Drag-and-drop upload zone <code>.mp-upload-zone</code> (with drag highlight built into <code>glass-ui.js</code>) and compact <code>.file-pick</code>.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <h2 class="pd-title mb-0">Photo Dropzone</h2>
+        <div class="mp-upload-zone">
+            <input name="photos" type="file" accept="image/*" multiple class="mp-upload-input" aria-label="Select photos" />
+            <span class="mp-upload-icon"><GlassIcon Name="camera" Size="22" /></span>
+            <strong>Drag & drop photos here or click to browse</strong>
+            <span class="text-xs fg-3">JPG, PNG, WEBP — ready for <code>enctype="multipart/form-data"</code> in Blazor SSR</span>
+        </div>
+
+        <hr class="my-1" />
+        <div class="wiz-field">
+            <span class="wiz-label">Compact file picker (.file-pick)</span>
+            <div class="file-pick">
+                <input id="demo-file" type="file" />
+                <label for="demo-file" class="file-pick-btn">
+                    <GlassIcon Name="upload" Size="16" />
+                    <span>Choose file</span>
+                </label>
+                <span class="file-pick-name">Standard native input[type=file]</span>
+            </div>
+        </div>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    private const string SampleCode = """
+        <form method="post" action="/upload" enctype="multipart/form-data">
+            <AntiforgeryToken />
+            <div class="mp-upload-zone">
+                <input name="photos" type="file" accept="image/*" multiple class="mp-upload-input" />
+                <span class="mp-upload-icon"><GlassIcon Name="camera" Size="22" /></span>
+                <strong>Drag & drop photos or click</strong>
+                <span class="text-xs fg-3">JPG, PNG, WEBP up to 10 MB</span>
+            </div>
+        </form>
+        """;
+}

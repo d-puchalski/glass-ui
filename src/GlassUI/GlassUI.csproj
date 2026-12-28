@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>_content/GlassUI</StaticWebAssetBasePath>
+
+    <!-- NuGet Package Metadata -->
+    <PackageId>GlassUI</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Damian</Authors>
+    <Description>Frosted-glass design system and Razor Class Library for Blazor (.NET) — Bootstrap 6 OKLCH tokens, light/dark mode, 17 color accents, and zero-dependency UI components.</Description>
+    <PackageTags>blazor;razor;ui;css;design-system;glassmorphism;daisyui;bootstrap6</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

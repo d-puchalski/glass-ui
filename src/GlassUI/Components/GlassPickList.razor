@@ -1,0 +1,44 @@
+<details class="pick position-relative" id="@Id">
+    <summary class="form-control pick-summary d-flex align-items-center gap-2" aria-label="@Label">
+        @foreach (var item in Items)
+        {
+            <span class="pick-current align-items-center gap-2">
+                @Visual(item)
+                <span class="text-truncate">@item.Label</span>
+            </span>
+        }
+        <span class="ms-auto fg-3 flex-shrink-0"><GlassIcon Name="chevronDown" Size="16" /></span>
+    </summary>
+
+    <div class="menu show pick-menu mt-1 p-1 shadow-lg">
+        @foreach (var item in Items)
+        {
+            <label class="@("menu-item pick-option gap-2 px-3 py-2" + (item.Divider ? " pick-divider" : ""))">
+                <input type="radio" name="@Name" value="@item.Value" class="visually-hidden" checked="@(item.Value == Value)" />
+                @Visual(item)
+                <span class="text-truncate">@item.Label</span>
+            </label>
+        }
+    </div>
+</details>
+
+@code {
+    public sealed record Item(string Value, string Label, string? Icon = null, string? Flag = null, bool Divider = false);
+
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<Item> Items { get; set; } = [];
+
+    private static RenderFragment Visual(Item item) => @<text>
+        @if (item.Flag is not null)
+        {
+            <img src="@item.Flag" alt="" height="16" class="pick-flag flex-shrink-0" />
+        }
+        else if (item.Icon is not null)
+        {
+            <span class="fg-3 d-inline-flex flex-shrink-0"><GlassIcon Name="@item.Icon" Size="16" /></span>
+        }
+    </text>;
+}

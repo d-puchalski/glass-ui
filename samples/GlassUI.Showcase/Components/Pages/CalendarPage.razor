@@ -1,0 +1,97 @@
+@page "/components/calendar"
+
+<PageTitle>Date Picker (InputDate) — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="calendar" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">Date Picker Dropdown (native <code class="showcase-code">&lt;InputDate /&gt;</code>)</h1>
+            <p class="dash-stage-desc mb-0">Automatically attaches to native Blazor <code>&lt;InputDate class="wiz-input" /&gt;</code> and <code>&lt;GlassField Type="date" /&gt;</code>. Supports <code>DateOnly</code>, <code>min</code>/<code>max</code>, accents, and dark mode.</p>
+        </div>
+    </div>
+
+    @if (SavedDateInfo is not null)
+    {
+        <GlassNotice Text="@SavedDateInfo" Kind="success" Dismissible="false" />
+    }
+
+    <EditForm Model="Model" FormName="demo-calendar" OnValidSubmit="HandleSubmit" Enhance class="wiz-form">
+        <DataAnnotationsValidator />
+
+        <section class="pd-card d-flex flex-column gap-4">
+            <h2 class="pd-title mb-0">Click any date input to open the custom calendar dropdown</h2>
+
+            <div class="grid gap-4">
+                <div class="wiz-field g-col-12 md:g-col-4">
+                    <label class="wiz-label" for="cal-free">InputDate (any date)</label>
+                    <InputDate id="cal-free" @bind-Value="Model.FreeDate" class="wiz-input" />
+                    <span class="wiz-hint">Native Blazor <code>InputDate&lt;DateOnly?&gt;</code>.</span>
+                </div>
+
+                <div class="wiz-field g-col-12 md:g-col-4">
+                    <label class="wiz-label" for="cal-min">InputDate (min = today) *</label>
+                    <InputDate id="cal-min" @bind-Value="Model.PickupDate" min="@TodayIso" class="wiz-input" />
+                    <ValidationMessage For="() => Model.PickupDate" />
+                    <span class="wiz-hint">Past dates are disabled.</span>
+                </div>
+
+                <div class="wiz-field g-col-12 md:g-col-4">
+                    <label class="wiz-label" for="cal-range">InputDate (14-day range)</label>
+                    <InputDate id="cal-range" @bind-Value="Model.RangeDate" min="@TodayIso" max="@Plus14Iso" class="wiz-input" />
+                    <span class="wiz-hint">Only the next 2 weeks are selectable.</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end pt-2 border-top">
+                <button type="submit" class="btn btn-solid theme-primary">
+                    <GlassIcon Name="check" Size="16" />
+                    <span>Save dates (SSR)</span>
+                </button>
+            </div>
+        </section>
+    </EditForm>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    [SupplyParameterFromForm(FormName = "demo-calendar")]
+    private CalendarModel Model { get; set; } = default!;
+
+    private string? SavedDateInfo { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+
+    private string TodayIso => DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+    private string Plus14Iso => DateOnly.FromDateTime(DateTime.Today.AddDays(14)).ToString("yyyy-MM-dd");
+
+    private void HandleSubmit()
+    {
+        SavedDateInfo = $"Saved dates: any = {Model.FreeDate?.ToString("yyyy-MM-dd") ?? "none"}, pickup = {Model.PickupDate:yyyy-MM-dd}, range = {Model.RangeDate?.ToString("yyyy-MM-dd") ?? "none"}.";
+    }
+
+    public sealed class CalendarModel
+    {
+        public DateOnly? FreeDate { get; set; }
+
+        [Required(ErrorMessage = "Please select a pickup date.")]
+        public DateOnly? PickupDate { get; set; } = DateOnly.FromDateTime(DateTime.Today.AddDays(1));
+
+        public DateOnly? RangeDate { get; set; }
+    }
+
+    private const string SampleCode = """
+        <!-- With native Blazor EditForm + InputDate -->
+        <div class="wiz-field">
+            <label class="wiz-label">Pickup date *</label>
+            <InputDate @bind-Value="Model.PickupDate"
+                       min="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")"
+                       class="wiz-input" />
+            <ValidationMessage For="() => Model.PickupDate" />
+        </div>
+
+        <!-- Or with GlassField -->
+        <GlassField Name="preferredDate" Type="date" Label="Preferred date" Min="@TodayIso" />
+        """;
+}

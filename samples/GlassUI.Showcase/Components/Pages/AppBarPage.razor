@@ -1,0 +1,59 @@
+@page "/components/app-bar"
+
+<PageTitle>AppBar & Navigation — GlassUI</PageTitle>
+
+<div class="d-flex flex-column gap-5">
+    <div class="dash-stage-head">
+        <div class="dash-stage-icon"><GlassIcon Name="menu" Size="22" /></div>
+        <div>
+            <h1 class="dash-stage-title mb-0">AppBar & Navigation</h1>
+            <p class="dash-stage-desc mb-0">Floating frosted-glass <code>&lt;GlassAppBar&gt;</code>, pill links <code>.app-nav-link</code>, counters <code>.app-nav-badge</code>, and <code>.mode-switch</code>.</p>
+        </div>
+    </div>
+
+    <section class="pd-card d-flex flex-column gap-4">
+        <h2 class="pd-title mb-0">Preview of <code class="showcase-code">&lt;GlassAppBar&gt;</code></h2>
+        <div class="p-4 rounded-4" style="background: color-mix(in srgb, var(--bs-primary-bg) 8%, transparent);">
+            <GlassAppBar ToggleId="demo-bar-toggle" AriaLabel="Sample navigation">
+                <a href="/components/app-bar" class="btn btn-solid theme-primary rounded-pill px-4 text-nowrap">New order</a>
+                <div class="app-bar-links d-flex flex-row flex-wrap align-items-center gap-1">
+                    <a href="/components/app-bar" class="app-nav-link active">Home</a>
+                    <a href="/components/offers" class="app-nav-link">Offers <span class="app-nav-badge">3</span></a>
+                    <a href="/components/dashboard" class="app-nav-link">Dashboard</a>
+                </div>
+            </GlassAppBar>
+        </div>
+
+        <h3 class="h6 fw-bold mb-0 mt-2">Mode switcher (<code class="showcase-code">.mode-switch</code>)</h3>
+        <div>
+            <div class="mode-switch" style="width: fit-content; margin-top: 0;">
+                <a href="/components/app-bar?mode=orders" class="@ModeBtnClass("orders")"><GlassIcon Name="layers" Size="15" /><span>Orders</span></a>
+                <a href="/components/app-bar?mode=companies" class="@ModeBtnClass("companies")"><GlassIcon Name="users" Size="15" /><span>Companies</span></a>
+                <a href="/components/app-bar?mode=map" class="@ModeBtnClass("map")"><GlassIcon Name="mapPin" Size="15" /><span>Map</span></a>
+            </div>
+        </div>
+    </section>
+
+    <CodeSnippet Code="@SampleCode" />
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? Mode { get; set; }
+
+    private string ActiveMode => Mode is "companies" or "map" ? Mode : "orders";
+
+    private string ModeBtnClass(string key) =>
+        ActiveMode == key
+            ? "mode-switch-btn active theme-primary btn-solid text-decoration-none"
+            : "mode-switch-btn text-decoration-none";
+
+    private const string SampleCode = """
+        <GlassAppBar AriaLabel="Main navigation" MenuLabel="Menu">
+            <a href="/new" class="btn btn-solid theme-primary rounded-pill px-4 text-nowrap">New order</a>
+            <div class="app-bar-links d-flex flex-row flex-wrap align-items-center gap-1">
+                <a href="/" class="app-nav-link active">Home</a>
+                <a href="/offers" class="app-nav-link">Offers <span class="app-nav-badge">3</span></a>
+            </div>
+        </GlassAppBar>
+        """;
+}
